@@ -73,7 +73,11 @@ document.getElementById('signInForm').addEventListener('submit', async function(
     document.getElementById('message').innerHTML = '<div style="background: #e0f2fe; color: #01579b; padding: 15px; border-radius: 5px; margin-bottom: 20px;">Signing in...</div>';
     
     try {
-        const response = await fetch('http://localhost:5000/sign-in', {
+        const apiUrl = window.location.hostname === 'localhost' 
+            ? 'http://localhost:5000' 
+            : 'https://UmaBoddeti123.pythonanywhere.com';
+        
+        const response = await fetch(`${apiUrl}/sign-in`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/x-www-form-urlencoded',
