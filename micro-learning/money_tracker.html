@@ -1,0 +1,495 @@
+import React, { useState, useEffect } from 'react';
+
+// Define currency options with country, symbol, and code
+const currencyOptions = [
+  { country: 'United States (USD)', symbol: '$', code: 'USD' },
+  { country: 'Eurozone (EUR)', symbol: '€', code: 'EUR' },
+  { country: 'United Kingdom (GBP)', symbol: '£', code: 'GBP' },
+  { country: 'Japan (JPY)', symbol: '¥', code: 'JPY' },
+  { country: 'India (INR)', symbol: '₹', code: 'INR' },
+];
+
+// Main App component
+const App = () => {
+  // State for currency selection (defaults to USD)
+  const [selectedCurrency, setSelectedCurrency] = useState(currencyOptions[0]);
+
+  // State for each financial category
+  const [income, setIncome] = useState([]);
+  const [fixedExpenses, setFixedExpenses] = useState([
+    { id: 101, description: 'Tuition', amount: '0.00' },
+    { id: 102, description: 'Dorm/Rent', amount: '0.00' },
+    { id: 103, description: 'Textbooks', amount: '0.00' },
+    { id: 104, description: 'Student Loan Payment', amount: '0.00' },
+    { id: 105, description: 'Health Insurance', amount: '0.00' },
+  ]);
+  const [variableExpenses, setVariableExpenses] = useState([
+    { id: 201, description: 'Groceries/Food', amount: '0.00' },
+    { id: 202, description: 'Transportation', amount: '0.00' },
+    { id: 203, description: 'Social Activities', amount: '0.00' },
+    { id: 204, description: 'School Supplies', amount: '0.00' },
+    { id: 205, description: 'Personal Care', amount: '0.00' },
+  ]);
+  const [assets, setAssets] = useState([
+    { id: 301, description: 'Savings Account', amount: '0.00' },
+    { id: 302, description: 'Checking Account', amount: '0.00' },
+    { id: 303, description: 'Laptop/Computer', amount: '0.00' },
+    { id: 304, description: 'Smartphone', amount: '0.00' },
+    { id: 305, description: 'Vehicle (if owned)', amount: '0.00' },
+    { id: 306, description: 'Bicycle', amount: '0.00' },
+    { id: 307, description: 'Investment Account', amount: '0.00' },
+  ]);
+  const [liabilities, setLiabilities] = useState([]);
+
+  // State for new item input fields
+  const [newItemDescription, setNewItemDescription] = useState('');
+  const [newItemAmount, setNewItemAmount] = useState('');
+  const [currentCategory, setCurrentCategory] = useState('income'); // To manage which category is being added to
+
+  // State to toggle between main tracker and report page
+  const [showReportPage, setShowReportPage] = useState(false);
+
+  // Handler for changing the currency selection
+  const handleCurrencyChange = (e) => {
+    const newCode = e.target.value;
+    const newCurrency = currencyOptions.find(opt => opt.code === newCode);
+    if (newCurrency) {
+      setSelectedCurrency(newCurrency);
+    }
+  };
+
+  // Calculate totals for each category
+  const calculateTotal = (items) => {
+    return items.reduce((sum, item) => sum + parseFloat(item.amount || 0), 0);
+  };
+
+  const totalIncome = calculateTotal(income);
+  const totalFixedExpenses = calculateTotal(fixedExpenses);
+  const totalVariableExpenses = calculateTotal(variableExpenses);
+  const totalAssets = calculateTotal(assets);
+  const totalLiabilities = calculateTotal(liabilities);
+
+  // Calculate Net Income and Net Worth
+  const netIncome = totalIncome - (totalFixedExpenses + totalVariableExpenses);
+  const netWorth = totalAssets - totalLiabilities;
+
+  // Function to add a new item to the selected category
+  const handleAddItem = () => {
+    if (newItemDescription.trim() === '' || isNaN(parseFloat(newItemAmount))) {
+      // Using a custom modal for alerts instead of window.alert()
+      showCustomAlert('Please enter a valid description and amount.');
+      return;
+    }
+
+    const newItem = {
+      id: Date.now(), // Unique ID for key prop
+      description: newItemDescription.trim(),
+      amount: parseFloat(newItemAmount).toFixed(2),
+    };
+
+    switch (currentCategory) {
+      case 'income':
+        setIncome([...income, newItem]);
+        break;
+      case 'fixedExpenses':
+        setFixedExpenses([...fixedExpenses, newItem]);
+        break;
+      case 'variableExpenses':
+        setVariableExpenses([...variableExpenses, newItem]);
+        break;
+      case 'assets':
+        setAssets([...assets, newItem]);
+        break;
+      case 'liabilities':
+        setLiabilities([...liabilities, newItem]);
+        break;
+      default:
+        break;
+    }
+
+    // Clear input fields
+    setNewItemDescription('');
+    setNewItemAmount('');
+  };
+
+  // Function to remove an item from a category
+  const handleRemoveItem = (categoryId, itemId) => {
+    switch (categoryId) {
+      case 'income':
+        setIncome(income.filter(item => item.id !== itemId));
+        break;
+      case 'fixedExpenses':
+        setFixedExpenses(fixedExpenses.filter(item => item.id !== itemId));
+        break;
+      case 'variableExpenses':
+        setVariableExpenses(variableExpenses.filter(item => item.id !== itemId));
+        break;
+      case 'assets':
+        setAssets(assets.filter(item => item.id !== itemId));
+        break;
+      case 'liabilities':
+        setLiabilities(liabilities.filter(item => item.id !== itemId));
+        break;
+      default:
+        break;
+    }
+  };
+
+  // Custom Alert Modal State and Functions
+  const [alertMessage, setAlertMessage] = useState('');
+  const [showAlert, setShowAlert] = useState(false);
+
+  const showCustomAlert = (message) => {
+    setAlertMessage(message);
+    setShowAlert(true);
+  };
+
+  const closeCustomAlert = () => {
+    setShowAlert(false);
+    setAlertMessage('');
+  };
+
+  // Helper component to render a financial section
+  const FinancialSection = ({ title, items, total, categoryId, currencySymbol }) => (
+    <div className="bg-white p-6 rounded-xl shadow-lg flex flex-col h-full">
+      <h3 className="text-2xl font-semibold text-gray-800 mb-4">{title}</h3>
+      <ul className="flex-grow overflow-y-auto pr-2">
+        {items.map((item) => (
+          <li key={item.id} className="flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0">
+            <span className="text-gray-700">{item.description}</span>
+            <span className="font-medium text-gray-900">{currencySymbol}{item.amount}</span>
+            <button
+              onClick={() => handleRemoveItem(categoryId, item.id)}
+              className="ml-2 text-red-500 hover:text-red-700 focus:outline-none"
+              title="Remove item"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1zm2 4a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1z" clipRule="evenodd" />
+              </svg>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 pt-4 border-t border-gray-300 flex justify-between items-center">
+        <span className="text-lg font-semibold text-gray-800">Total {title}:</span>
+        <span className="text-xl font-bold text-blue-600">{currencySymbol}{total.toFixed(2)}</span>
+      </div>
+      <button
+        onClick={() => setCurrentCategory(categoryId)}
+        className="mt-4 bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
+      >
+        Add {title.split(' ')[0]}
+      </button>
+    </div>
+  );
+
+  // Report Page Component
+  const ReportPage = ({
+    income, fixedExpenses, variableExpenses, assets, liabilities,
+    totalIncome, totalFixedExpenses, totalVariableExpenses, totalAssets, totalLiabilities,
+    netIncome, netWorth, onBack, currencySymbol
+  }) => {
+
+    const generateReportContent = () => {
+      let content = "Financial Summary Report\n\n";
+      content += `Report Date: ${new Date().toLocaleDateString()}\n\n`;
+      content += `Currency: ${currencySymbol}\n\n`;
+
+      content += "--- Income ---\n";
+      income.forEach(item => content += `${item.description}: ${currencySymbol}${item.amount}\n`);
+      content += `Total Income: ${currencySymbol}${totalIncome.toFixed(2)}\n\n`;
+
+      content += "--- Fixed Expenses ---\n";
+      fixedExpenses.forEach(item => content += `${item.description}: ${currencySymbol}${item.amount}\n`);
+      content += `Total Fixed Expenses: ${currencySymbol}${totalFixedExpenses.toFixed(2)}\n\n`;
+
+      content += "--- Variable Expenses ---\n";
+      variableExpenses.forEach(item => content += `${item.description}: ${currencySymbol}${item.amount}\n`);
+      content += `Total Variable Expenses: ${currencySymbol}${totalVariableExpenses.toFixed(2)}\n\n`;
+
+      content += "--- Assets ---\n";
+      assets.forEach(item => content += `${item.description}: ${currencySymbol}${item.amount}\n`);
+      content += `Total Assets: ${currencySymbol}${totalAssets.toFixed(2)}\n\n`;
+
+      content += "--- Liabilities ---\n";
+      liabilities.forEach(item => content += `${item.description}: ${currencySymbol}${item.amount}\n`);
+      content += `Total Liabilities: ${currencySymbol}${totalLiabilities.toFixed(2)}\n\n`;
+
+      content += "--- Overall Summary ---\n";
+      content += `Net Income: ${currencySymbol}${netIncome.toFixed(2)}\n`;
+      content += `Net Worth: ${currencySymbol}${netWorth.toFixed(2)}\n`;
+
+      return content;
+    };
+
+    const handleDownloadReport = () => {
+      const reportContent = generateReportContent();
+      const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Financial_Report_${new Date().toISOString().slice(0,10)}.txt`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url); // Clean up the URL object
+    };
+
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 font-inter p-4 sm:p-8">
+        <header className="text-center mb-8">
+          <h1 className="text-5xl font-extrabold text-gray-900 mb-2">Financial Report 📊</h1>
+          <p className="text-xl text-gray-600">A summarized overview of your finances.</p>
+        </header>
+
+        <section className="bg-white p-8 rounded-xl shadow-lg mb-8">
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">Summary Totals</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="bg-green-50 p-4 rounded-lg">
+              <p className="text-lg text-gray-700">Total Income:</p>
+              <p className="text-2xl font-bold text-green-700">{currencySymbol}{totalIncome.toFixed(2)}</p>
+            </div>
+            <div className="bg-red-50 p-4 rounded-lg">
+              <p className="text-lg text-gray-700">Total Fixed Expenses:</p>
+              <p className="text-2xl font-bold text-red-700">{currencySymbol}{totalFixedExpenses.toFixed(2)}</p>
+            </div>
+            <div className="bg-red-50 p-4 rounded-lg">
+              <p className="text-lg text-gray-700">Total Variable Expenses:</p>
+              <p className="text-2xl font-bold text-red-700">{currencySymbol}{totalVariableExpenses.toFixed(2)}</p>
+            </div>
+            <div className="bg-blue-50 p-4 rounded-lg">
+              <p className="text-lg text-gray-700">Total Assets:</p>
+              <p className="text-2xl font-bold text-blue-700">{currencySymbol}{totalAssets.toFixed(2)}</p>
+            </div>
+            <div className="bg-purple-50 p-4 rounded-lg">
+              <p className="text-lg text-gray-700">Total Liabilities:</p>
+              <p className="text-2xl font-bold text-purple-700">{currencySymbol}{totalLiabilities.toFixed(2)}</p>
+            </div>
+          </div>
+          <div className="mt-6 pt-6 border-t border-gray-200 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 bg-blue-100 rounded-lg shadow-inner">
+              <h3 className="text-xl font-semibold text-blue-800 mb-2">Net Income</h3>
+              <p className={`text-3xl font-bold ${netIncome >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                {currencySymbol}{netIncome.toFixed(2)}
+              </p>
+            </div>
+            <div className="p-4 bg-purple-100 rounded-lg shadow-inner">
+              <h3 className="text-xl font-semibold text-purple-800 mb-2">Net Worth</h3>
+              <p className={`text-3xl font-bold ${netWorth >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                {currencySymbol}{netWorth.toFixed(2)}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div className="flex justify-center gap-4">
+          <button
+            onClick={handleDownloadReport}
+            className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out text-lg flex items-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Download Report
+          </button>
+          <button
+            onClick={onBack}
+            className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out text-lg flex items-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Back to Tracker
+          </button>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 font-inter p-4 sm:p-8">
+      <style>
+        {`
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+          body { font-family: 'Inter', sans-serif; }
+          /* Custom scrollbar for better aesthetics */
+          ::-webkit-scrollbar {
+            width: 8px;
+          }
+          ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+          }
+          ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+          }
+          ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+          }
+
+          /* Custom Alert Modal Styles */
+          .custom-alert-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+          }
+          .custom-alert-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+          }
+        `}
+      </style>
+      <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+
+      {showAlert && (
+        <div className="custom-alert-overlay">
+          <div className="custom-alert-box">
+            <p className="text-lg font-medium mb-4">{alertMessage}</p>
+            <button
+              onClick={closeCustomAlert}
+              className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out"
+            >
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+
+      {!showReportPage ? (
+        <>
+          <header className="text-center mb-8">
+            <h1 className="text-5xl font-extrabold text-gray-900 mb-2">My Financial Tracker 💰</h1>
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mb-4">
+                <p className="text-xl text-gray-600">Keep a clear overview of your money.</p>
+                {/* Currency Selector */}
+                <div className="relative inline-block text-left">
+                    <label htmlFor="currency-select" className="sr-only">Select Currency</label>
+                    <select
+                        id="currency-select"
+                        value={selectedCurrency.code}
+                        onChange={handleCurrencyChange}
+                        className="appearance-none block w-full bg-white border border-gray-300 rounded-lg py-2 px-4 shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm font-medium pr-8"
+                    >
+                        {currencyOptions.map(opt => (
+                            <option key={opt.code} value={opt.code}>
+                                {opt.country} ({opt.symbol})
+                            </option>
+                        ))}
+                    </select>
+                    {/* Custom Arrow */}
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                        <svg className="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+                    </div>
+                </div>
+            </div>
+          </header>
+
+          <main className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <FinancialSection title="Income" items={income} total={totalIncome} categoryId="income" currencySymbol={selectedCurrency.symbol} />
+            <FinancialSection title="Fixed Expenses" items={fixedExpenses} total={totalFixedExpenses} categoryId="fixedExpenses" currencySymbol={selectedCurrency.symbol} />
+            <FinancialSection title="Variable Expenses" items={variableExpenses} total={totalVariableExpenses} categoryId="variableExpenses" currencySymbol={selectedCurrency.symbol} />
+            <FinancialSection title="Assets" items={assets} total={totalAssets} categoryId="assets" currencySymbol={selectedCurrency.symbol} />
+            <FinancialSection title="Liabilities" items={liabilities} total={totalLiabilities} categoryId="liabilities" currencySymbol={selectedCurrency.symbol} />
+
+            {/* Add New Item Panel */}
+            <div className="bg-white p-6 rounded-xl shadow-lg col-span-1 md:col-span-2 lg:col-span-1 flex flex-col justify-between">
+              <div>
+                <h3 className="text-2xl font-semibold text-gray-800 mb-4">Add New {currentCategory.replace(/([A-Z])/g, ' $1').trim()} Item</h3>
+                <div className="mb-4">
+                  <label htmlFor="description" className="block text-gray-700 text-sm font-bold mb-2">Description:</label>
+                  <input
+                    type="text"
+                    id="description"
+                    value={newItemDescription}
+                    onChange={(e) => setNewItemDescription(e.target.value)}
+                    className="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    placeholder="e.g., Salary, Rent, Car Loan"
+                  />
+                </div>
+                <div className="mb-6">
+                  <label htmlFor="amount" className="block text-gray-700 text-sm font-bold mb-2">Amount ({selectedCurrency.symbol}):</label>
+                  <input
+                    type="number"
+                    id="amount"
+                    value={newItemAmount}
+                    onChange={(e) => setNewItemAmount(e.target.value)}
+                    className="shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-blue-400"
+                    placeholder="e.g., 2500.00"
+                  />
+                </div>
+              </div>
+              <button
+                onClick={handleAddItem}
+                className="bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out text-lg"
+              >
+                Add Item
+              </button>
+            </div>
+          </main>
+
+          {/* Summary Section */}
+          <section className="bg-white p-8 rounded-xl shadow-lg text-center">
+            <h2 className="text-4xl font-extrabold text-gray-900 mb-6">Financial Summary</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="p-4 bg-blue-50 rounded-lg shadow-inner">
+                <h3 className="text-2xl font-semibold text-blue-800 mb-2">Net Income</h3>
+                <p className={`text-4xl font-bold ${netIncome >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  {selectedCurrency.symbol}{netIncome.toFixed(2)}
+                </p>
+                <p className="text-gray-600">(Income - Total Expenses)</p>
+              </div>
+              <div className="p-4 bg-purple-50 rounded-lg shadow-inner">
+                <h3 className="text-2xl font-semibold text-purple-800 mb-2">Net Worth</h3>
+                <p className={`text-4xl font-bold ${netWorth >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                  {selectedCurrency.symbol}{netWorth.toFixed(2)}
+                </p>
+                <p className="text-gray-600">(Total Assets - Total Liabilities)</p>
+              </div>
+            </div>
+            <button
+              onClick={() => setShowReportPage(true)}
+              className="mt-8 bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out text-lg flex items-center mx-auto"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              View Report
+            </button>
+          </section>
+        </>
+      ) : (
+        <ReportPage
+          income={income}
+          fixedExpenses={fixedExpenses}
+          variableExpenses={variableExpenses}
+          assets={assets}
+          liabilities={liabilities}
+          totalIncome={totalIncome}
+          totalFixedExpenses={totalFixedExpenses}
+          totalVariableExpenses={totalVariableExpenses}
+          totalAssets={totalAssets}
+          totalLiabilities={totalLiabilities}
+          netIncome={netIncome}
+          netWorth={netWorth}
+          onBack={() => setShowReportPage(false)}
+          currencySymbol={selectedCurrency.symbol}
+        />
+      )}
+    </div>
+  );
+};
+
+export default App;

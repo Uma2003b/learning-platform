@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essential Soft Skills Flashcards</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../static/custom.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .bg-white { background-color: white; }
+        .text-primary { color: #2563eb; }
+        .text-gray-700 { color: #374151; }
+        .text-gray-600 { color: #4b5563; }
+        .text-gray-900 { color: #111827; }
+        .border-gray-300 { border-color: #d1d5db; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .p-4 { padding: 1rem; }
+        .p-2 { padding: 0.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mt-4 { margin-top: 1rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .text-center { text-align: center; }
+        .text-4xl { font-size: 2.25rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-sm { font-size: 0.875rem; }
+        .text-base { font-size: 1rem; }
+        .text-6xl { font-size: 4rem; }
+        .text-5xl { font-size: 3rem; }
+        .font-bold { font-weight: 700; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-light { font-weight: 300; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .space-x-3 > * + * { margin-left: 0.75rem; }
+        .grid { display: grid; }
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .gap-4 { gap: 1rem; }
+        .gap-8 { gap: 2rem; }
+        .border { border-width: 1px; }
+        .border-2 { border-width: 2px; }
+        .h-8 { height: 2rem; }
+        .w-8 { width: 2rem; }
+        .h-6 { height: 1.5rem; }
+        .w-6 { width: 1.5rem; }
+        .ml-4 { margin-left: 1rem; }
+        .pt-4 { padding-top: 1rem; }
+        .mt-6 { margin-top: 1.5rem; }
+        .mt-auto { margin-top: auto; }
+        .opacity-50 { opacity: 0.5; }
+        .opacity-90 { opacity: 0.9; }
+        .cursor-pointer { cursor: pointer; }
+        .leading-relaxed { line-height: 1.625; }
+        .flex-grow { flex-grow: 1; }
+        .justify-between { justify-content: space-between; }
+        .min-h-\[22rem\] { min-height: 22rem; }
+        .bg-blue-100 { background-color: #dbeafe; }
+        .bg-pink-100 { background-color: #fce7f3; }
+        .bg-yellow-100 { background-color: #fef3c7; }
+        .bg-indigo-100 { background-color: #e0e7ff; }
+        .bg-red-100 { background-color: #fee2e2; }
+        .bg-green-100 { background-color: #dcfce7; }
+        .bg-purple-100 { background-color: #f3e8ff; }
+        .bg-teal-100 { background-color: #ccfbf1; }
+        .bg-teal-800 { background-color: #115e59; }
+        .bg-amber-800 { background-color: #92400e; }
+        .bg-green-800 { background-color: #166534; }
+        .bg-stone-800 { background-color: #292524; }
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1024px) {
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg\:gap-8 { gap: 2rem; }
+        }
+        .card-shadow {
+            /* Enhanced shadow: deeper and wider blur, mimicking Tailwind's shadow-2xl or stronger */
+            box-shadow: 0 20px 25px -5px rgba(61, 59, 59, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.08);
+        }
+        .flashcard {
+            transform: perspective(1000px) rotateY(0deg);
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .flashcard.is-flipped {
+            transform: perspective(1000px) rotateY(180deg);
+        }
+        .flashcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .flashcard-back {
+            /* Earthy Forest Green background */
+            width: 100%;
+            height: 100%;
+            background-color: #059669; /* Tailwind green-600 */
+            transform: rotateY(180deg);
+            border: 1px solid #047857; /* Tailwind green-700 */
+        }
+        /* For the animated click icon */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Accordion CSS for Expand/Collapse */
+        .collapsible-content {
+            /* Large enough max-height to handle all cards when open */
+            max-height: 2000px; 
+            overflow: hidden;
+            /* Smooth transition for both height and opacity */
+            transition: max-height 0.5s ease-out, opacity 0.4s ease-out;
+            opacity: 1;
+        }
+        .collapsible-content.collapsed {
+            max-height: 0;
+            opacity: 0;
+            /* Prevents the card section from holding vertical space */
+            margin-bottom: 0 !important; 
+        }
+        .rotate-180 {
+            transform: rotate(180deg);
+        }
+        .transition-transform {
+            transition: transform 0.3s ease;
+        }
+
+
+        /* Responsive Grid Adjustments */
+        @media (min-width: 640px) {
+            .workflow-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (min-width: 1024px) {
+            .workflow-section {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body class="bg-light p-4">
+
+    <div class="container">
+        <header class="text-center mb-8 p-4 bg-white rounded-lg shadow-md">
+            <h1 class="text-4xl font-bold text-primary">Mastering Life Skills</h1>
+            <div class="flex justify-center items-center space-x-3 mt-4">
+                <span class="text-gray-700 font-medium">Language:</span>
+                <select id="lang-selector" class="p-2 border border-gray-300 rounded-lg shadow-sm">
+                    <option value="en">English</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                </select>
+            </div>
+        </header>
+
+        <main id="workflow-container">
+            <!-- Data will be rendered here by JavaScript -->
+        </main>
+    </div>
+
+    <script>
+        // Global state for current language
+        let currentLang = 'en';
+
+        // Data structure for the flashcards, grouped by Soft Skill Category
+        // Colors updated to darker shades: 700/600 -> 800/900
+        const flashcardData = [
+            {
+                skillGroup: {
+                    en: "1. Communication & Interpersonal Skills",
+                    te: "1. కమ్యూనికేషన్ & ఇంటర్ పర్సనల్ స్కిల్స్",
+                    hi: "1. संचार और पारस्परिक कौशल"
+                },
+                description: {
+                    en: "These skills help you interact and build relationships with others effectively.",
+                    te: "ఈ నైపుణ్యాలు ఇతరులతో సమర్థవంతంగా సంభాషించడానికి మరియు సంబంధాలను పెంచుకోవడానికి మీకు సహాయపడతాయి.",
+                    hi: "ये कौशल आपको दूसरों के साथ प्रभावी ढंग से बातचीत करने और संबंध बनाने में मदद करते हैं।"
+                },
+                color: "bg-teal-800", // Darker water/sky tone
+                cards: [
+                    { 
+                        skill: { en: "Active Listening", te: "చురుకైన శ్రవణం", hi: "सक्रिय श्रवण" }, 
+                        explanation: { 
+                            en: "Fully concentrating on what is being said (verbally and non-verbally), understanding the message, and responding thoughtfully.", 
+                            te: "చెప్పబడుతున్నదానిపై (మాటల ద్వారా మరియు మాటలు లేకుండా) పూర్తిగా దృష్టి పెట్టడం, సందేశాన్ని అర్థం చేసుకోవడం మరియు ఆలోచనాత్మకంగా స్పందించడం.",
+                            hi: "जो कहा जा रहा है (मौखिक और गैर-मौखिक रूप से) उस पर पूरी तरह ध्यान केंद्रित करना, संदेश को समझना और सोच-समझकर प्रतिक्रिया देना。"
+                        },
+                        icon: "👂" 
+                    },
+                    { 
+                        skill: { en: "Verbal Communication", te: "మౌఖిక సంభాషణ", hi: "मौखिक संचार" }, 
+                        explanation: { 
+                            en: "Expressing ideas, thoughts, and information clearly, articulately, and persuasively when speaking.", 
+                            te: "మాట్లాడేటప్పుడు ఆలోచనలు, భావాలు మరియు సమాచారాన్ని స్పష్టంగా, విడమరిచి, ఒప్పించే విధంగా వ్యక్తపరచడం.",
+                            hi: "बोलते समय विचारों, ख्यालों और जानकारी को स्पष्ट रूप से, सुव्यवस्थित ढंग से और प्रेरक रूप से व्यक्त करना।"
+                        },
+                        icon: "🗣️" 
+                    },
+                    { 
+                        skill: { en: "Written Communication", te: "లిఖితపూర్వక సంభాషణ", hi: "लिखित संचार" }, 
+                        explanation: { 
+                            en: "Conveying messages clearly and professionally through text (emails, reports, messages).", 
+                            te: "టెక్స్ట్ (ఇమెయిల్‌లు, నివేదనలు, సందేశాలు) ద్వారా సందేశాలను స్పష్టంగా మరియు వృత్తిపరంగా తెలియజేయడం.",
+                            hi: "पाठ (ईमेल, रिपोर्ट, संदेश) के माध्यम से संदेशों को स्पष्ट और पेशेवर तरीके से पहुंचाना।"
+                        },
+                        icon: "✍️" 
+                    },
+                    { 
+                        skill: { en: "Empathy", te: "సానుభూతి", hi: "सहानुभूति" }, 
+                        explanation: { 
+                            en: "The ability to understand and share the feelings of another person—to 'put yourself in their shoes.'", 
+                            te: "మరొక వ్యక్తి యొక్క భావాలను అర్థం చేసుకునే మరియు పంచుకునే సామర్థ్యం—తమను 'వారి స్థానంలో ఉంచి' చూడటం.",
+                            hi: "किसी अन्य व्यक्ति की भावनाओं को समझने और साझा करने की क्षमता—स्वयं को 'उनके स्थान पर रखना'।"
+                        },
+                        icon: "💖" 
+                    },
+                    { 
+                        skill: { en: "Networking", te: "నెట్‌వర్కింగ్", hi: "नेटवर्किंग" }, 
+                        explanation: { 
+                            en: "Building and maintaining positive, mutually beneficial relationships with people in your life and work.", 
+                            te: "మీ జీవితంలో మరియు పనిలో ఉన్న వ్యక్తులతో సానుకూల, పరస్పర ప్రయోజనకరమైన సంబంధాలను నిర్మించడం మరియు నిర్వహించడం.",
+                            hi: "अपने जीवन और काम में लोगों के साथ सकारात्मक, पारस्परिक रूप से लाभकारी संबंध बनाना और बनाए रखना।"
+                        },
+                        icon: "🤝" 
+                    },
+                    { 
+                        skill: { en: "Conflict Resolution", te: "సంఘర్షణ పరిష్కారం", hi: "संघर्ष समाधान" }, 
+                        explanation: { 
+                            en: "Addressing disagreements and disputes in a fair, constructive manner to find a mutually acceptable solution.", 
+                            te: "పరస్పరం అంగీకరించే పరిష్కారాన్ని కనుగొనడానికి విభేదాలు మరియు వివాదాలను న్యాయమైన, నిర్మాణాత్మక పద్ధతిలో పరిష్కరించడం.",
+                            hi: "आपसी रूप से स्वीकार्य समाधान खोजने के लिए असहमति और विवादों को निष्पक्ष, रचनात्मक तरीके से संबोधित करना।"
+                        },
+                        icon: "⚖️" 
+                    }
+                ]
+            },
+            {
+                skillGroup: {
+                    en: "2. Critical & Creative Thinking Skills",
+                    te: "2. క్రిటికల్ & క్రియేటివ్ థింకింగ్ స్కిల్స్",
+                    hi: "2. गंभीर और रचनात्मक सोच कौशल"
+                },
+                description: {
+                    en: "These skills are about how you approach problems and make decisions.",
+                    te: "ఈ నైపుణ్యాలు మీరు సమస్యలను ఎలా పరిష్కరించాలో మరియు నిర్ణయాలు ఎలా తీసుకోవాలో తెలియజేస్తాయి.",
+                    hi: "ये कौशल इस बारे में हैं कि आप समस्याओं का सामना कैसे करते हैं और निर्णय कैसे लेते हैं।"
+                },
+                color: "bg-amber-800", // Darker sun/sand tone
+                cards: [
+                    { 
+                        skill: { en: "Problem-Solving", te: "సమస్య-పరిష్కారం", hi: "समस्या निवारण" }, 
+                        explanation: { 
+                            en: "Identifying, analyzing, and finding effective solutions to difficult or complex issues.", 
+                            te: "కష్టమైన లేదా సంక్లిష్టమైన సమస్యలను గుర్తించడం, విశ్లేషించడం మరియు వాటికి సమర్థవంతమైన పరిష్కారాలను కనుగొనడం.",
+                            hi: "कठिन या जटिल मुद्दों की पहचान करना, उनका विश्लेषण करना और प्रभावी समाधान ढूंढना।"
+                        },
+                        icon: "💡" 
+                    },
+                    { 
+                        skill: { en: "Critical Thinking", te: "విమర్శనాత్మక ఆలోచన", hi: "गंभीर सोच" }, 
+                        explanation: { 
+                            en: "Analyzing information objectively and making reasoned judgments.", 
+                            te: "సమాచారాన్ని లక్ష్యాత్మకంగా విశ్లేషించడం మరియు సమర్థనీయమైన తీర్పులు ఇవ్వడం.",
+                            hi: "जानकारी का वस्तुनिष्ठ रूप से विश्लेषण करना और तर्कसंगत निर्णय लेना।"
+                        },
+                        icon: "🤔" 
+                    },
+                    { 
+                        skill: { en: "Creativity & Innovation", te: "సృజనాత్మకత & ఆవిష్కరణ", hi: "रचनात्मकता और नवाचार" }, 
+                        explanation: { 
+                            en: "Thinking 'outside the box' to generate new ideas, approaches, or solutions.", 
+                            te: "కొత్త ఆలోచనలు, విధానాలు లేదా పరిష్కారాలను రూపొందించడానికి 'సాంప్రదాయ పద్ధతికి భిన్నంగా' ఆలోచించడం.",
+                            hi: "नए विचार, दृष्टिकोण या समाधान उत्पन्न करने के लिए 'बॉक्स के बाहर' सोचना।"
+                        },
+                        icon: "🎨" 
+                    },
+                    { 
+                        skill: { en: "Decision-Making", te: "నిర్ణయం తీసుకోవడం", hi: "निर्णय लेना" }, 
+                        explanation: { 
+                            en: "The ability to choose the best course of action after considering all available options and information.", 
+                            te: "అందుబాటులో ఉన్న అన్ని ఎంపికలు మరియు సమాచారాన్ని పరిగణించిన తర్వాత ఉత్తమమైన చర్యను ఎంచుకునే సామర్థ్యం.",
+                            hi: "सभी उपलब्ध विकल्पों और जानकारी पर विचार करने के बाद कार्रवाई का सर्वोत्तम तरीका चुनने की क्षमता।"
+                        },
+                        icon: "✅" 
+                    },
+                    { 
+                        skill: { en: "Analysis", te: "విశ్లేషణ", hi: "विश्लेषण" }, 
+                        explanation: { 
+                            en: "Breaking down complex information into smaller, more understandable components to identify patterns and root causes.", 
+                            te: "నమూనాలు మరియు మూల కారణాలను గుర్తించడానికి సంక్లిష్టమైన సమాచారాన్ని చిన్న, మరింత అర్థమయ్యే భాగాలుగా విభజించడం.",
+                            hi: "पैटर्न और मूल कारणों की पहचान करने के लिए जटिल जानकारी को छोटे, अधिक समझने योग्य घटकों में तोड़ना।"
+                        },
+                        icon: "🔬" 
+                    }
+                ]
+            },
+            {
+                skillGroup: {
+                    en: "3. Personal & Workplace Management Skills",
+                    te: "3. వ్యక్తిగత & కార్యాలయ నిర్వహణ నైపుణ్యాలు",
+                    hi: "3. व्यक्तिगत और कार्यस्थल प्रबंधन कौशल"
+                },
+                description: {
+                    en: "These skills involve how you manage yourself, your work, and your approach to challenges.",
+                    te: "ఈ నైపుణ్యాలు మిమ్మల్ని, మీ పనిని మరియు సవాళ్లకు మీ విధానాన్ని ఎలా నిర్వహించాలో తెలియజేస్తాయి.",
+                    hi: "ये कौशल इस बात से संबंधित हैं कि आप स्वयं को, अपने काम को और चुनौतियों के प्रति अपने दृष्टिकोण को कैसे प्रबंधित करते हैं।"
+                },
+                color: "bg-green-800", // Darker forest/growth tone
+                cards: [
+                    { 
+                        skill: { en: "Time Management", te: "సమయ నిర్వహణ", hi: "समय प्रबंधन" }, 
+                        explanation: { 
+                            en: "Planning and controlling how you spend your time to accomplish tasks effectively and on schedule, including setting priorities.", 
+                            te: "ప్రాధాన్యతలను నిర్ణయించడంతో సహా, పనులను సమర్థవంతంగా మరియు సమయానికి పూర్తి చేయడానికి మీ సమయాన్ని ఎలా ఖర్చు చేయాలో ప్రణాళిక చేయడం మరియు నియంత్రించడం.",
+                            hi: "प्राथमिकताओं को निर्धारित करने सहित, कार्यों को प्रभावी ढंग से और समय पर पूरा करने के लिए आप अपना समय कैसे व्यतीत करते हैं इसकी योजना बनाना और उसे नियंत्रित करना।"
+                        },
+                        icon: "⏱️" 
+                    },
+                    { 
+                        skill: { en: "Adaptability & Flexibility", te: "అనుకూలత & వశ్యత", hi: "अनुकूलनशीलता और लचीलापन" }, 
+                        explanation: { 
+                            en: "Adjusting quickly to changing plans, circumstances, or environments with a positive attitude.", 
+                            te: "మారుతున్న ప్రణాళికలు, పరిస్థితులు లేదా పరిసరాలకు సానుకూల వైఖరితో త్వరగా సర్దుబాటు చేయడం.",
+                            hi: "बदलते योजनाओं, परिस्थितियों या वातावरण के साथ सकारात्मक दृष्टिकोण से जल्दी तालमेल बिठाना。"
+                        },
+                        icon: "🔄" 
+                    },
+                    { 
+                        skill: { en: "Organization", te: "సంస్థ", hi: "संगठन" }, 
+                        explanation: { 
+                            en: "Keeping your work, thoughts, and physical space structured and tidy to improve efficiency.", 
+                            te: "సామర్థ్యాన్ని మెరుగుపరచడానికి మీ పని, ఆలోచనలు మరియు భౌతిక స్థలాన్ని వ్యవస్థీకృతంగా మరియు శుభ్రంగా ఉంచుకోవడం.",
+                            hi: "दक्षता में सुधार के लिए अपने काम, विचारों और भौतिक स्थान को संरचित और व्यवस्थित रखना।"
+                        },
+                        icon: "🗃️" 
+                    },
+                    { 
+                        skill: { en: "Work Ethic", te: "పని నీతి", hi: "कार्य नीति" }, 
+                        explanation: { 
+                            en: "Demonstrating a positive attitude, professionalism, reliability, and commitment to quality in your responsibilities.", 
+                            te: "మీ బాధ్యతలలో సానుకూల వైఖరి, వృత్తి నైపుణ్యం, విశ్వసనీయత మరియు నాణ్యత పట్ల నిబద్ధతను ప్రదర్శించడం.",
+                            hi: "अपनी जिम्मेदारियों में एक सकारात्मक दृष्टिकोण, व्यावसायिकता, विश्वसनीयता और गुणवत्ता के प्रति प्रतिबद्धता प्रदर्शित करना।"
+                        },
+                        icon: "💪" 
+                    },
+                    { 
+                        skill: { en: "Stress Management", te: "ఒత్తిడి నిర్వహణ", hi: "तनाव प्रबंधन" }, 
+                        explanation: { 
+                            en: "Employing effective techniques to maintain control and performance when facing high-pressure or challenging situations.", 
+                            te: "అధిక ఒత్తిడి లేదా సవాలుతో కూడిన పరిస్థితులను ఎదుర్కొన్నప్పుడు నియంత్రణ మరియు పనితీరును నిర్వహించడానికి సమర్థవంతమైన పద్ధతులను ఉపయోగించడం.",
+                            hi: "उच्च दबाव या चुनौतीपूर्ण स्थितियों का सामना करते समय नियंत्रण और प्रदर्शन बनाए रखने के लिए प्रभावी तकनीकों का उपयोग करना।"
+                        },
+                        icon: "🧘" 
+                    },
+                    { 
+                        skill: { en: "Self-Motivation", te: "స్వీయ-ప్రేరణ", hi: "आत्म-प्रेरणा" }, 
+                        explanation: { 
+                            en: "Having the drive and internal desire to start and complete tasks without constant external pressure.", 
+                            te: "నిరంతర బాహ్య ఒత్తిడి లేకుండా పనులను ప్రారంభించడానికి మరియు పూర్తి చేయడానికి అంతర్గత కోరిక మరియు ప్రేరణ కలిగి ఉండటం.",
+                            hi: "लगातार बाहरी दबाव के बिना कार्यों को शुरू करने और पूरा करने की आंतरिक प्रेरणा और इच्छा रखना।"
+                        },
+                        icon: "🚀" 
+                    },
+                    { 
+                        skill: { en: "Perseverance/Resilience", te: "పట్టుదల/స్థితిస్థాపకత", hi: "दृढ़ता/लचीलापन" }, 
+                        explanation: { 
+                            en: "The ability to keep going despite setbacks, learn from failures, and quickly recover from difficulties.", 
+                            te: "ఎదురుదెబ్బలు తగిలినా కొనసాగే సామర్థ్యం, వైఫల్యాల నుండి నేర్చుకోవడం మరియు కష్టాల నుండి త్వరగా కోలుకోవడం.",
+                            hi: "असफलताओं के बावजूद आगे बढ़ते रहने, विफलताओं से सीखने और कठिनाइयों से जल्दी उबरने की क्षमता।"
+                        },
+                        icon: "🌳" 
+                    }
+                ]
+            },
+            {
+                skillGroup: {
+                    en: "4. Leadership & Influence Skills",
+                    te: "4. నాయకత్వం & ప్రభావ నైపుణ్యాలు",
+                    hi: "4. नेतृत्व और प्रभाव कौशल"
+                },
+                description: {
+                    en: "These skills relate to guiding, inspiring, and managing others.",
+                    te: "ఈ నైపుణ్యాలు ఇతరులకు మార్గనిర్దేశం చేయడం, స్ఫూర్తినివ్వడం మరియు నిర్వహించడం వంటి వాటికి సంబంధించినవి.",
+                    hi: "ये कौशल दूसरों का मार्गदर्शन करने, प्रेरित करने और प्रबंधित करने से संबंधित हैं।"
+                },
+                color: "bg-stone-800", // Darker rock/stone tone
+                cards: [
+                    { 
+                        skill: { en: "Leadership", te: "నాయకత్వం", hi: "नेतृत्व" }, 
+                        explanation: { 
+                            en: "Guiding and inspiring individuals or groups toward a common goal.", 
+                            te: "ఒక సాధారణ లక్ష్యం వైపు వ్యక్తులకు లేదా సమూహాలకు మార్గనిర్దేశం చేయడం మరియు స్ఫూర్తినివ్వడం.",
+                            hi: "व्यक्तियों या समूहों को एक सामान्य लक्ष्य की ओर मार्गदर्शन और प्रेरित करना।"
+                        },
+                        icon: "👑" 
+                    },
+                    { 
+                        skill: { en: "Teamwork & Collaboration", te: "టీమ్‌వర్క్ & సహకారం", hi: "टीमवर्क और सहयोग" }, 
+                        explanation: { 
+                            en: "Working cooperatively with others, valuing different perspectives, and contributing to a shared outcome.", 
+                            te: "ఇతరులతో సహకారంతో పనిచేయడం, విభిన్న దృక్పథాలకు విలువ ఇవ్వడం మరియు భాగస్వామ్య ఫలితానికి దోహదపడటం.",
+                            hi: "दूसरों के साथ सहयोगात्मक रूप में काम करना, वेगवेगळ्या दृष्टीकोनांना महत्व देणे और सामायिक परिणामासाठी योगदान देणे।"
+                        },
+                        icon: "🧑‍🤝‍🧑" 
+                    },
+                    { 
+                        skill: { en: "Emotional Intelligence (EQ)", te: "భావోద్వేగ తెలివితేటలు (EQ)", hi: "भावनात्मक बुद्धिमత్తా (EQ)" }, 
+                        explanation: { 
+                            en: "Recognizing, understanding, and managing your own emotions, and influencing the emotions of others.", 
+                            te: "మీ స్వంత భావోద్వేగాలను గుర్తించడం, అర్థం చేసుకోవడం మరియు నిర్వహించడం మరియు ఇతరుల భావోద్వేగాలను ప్రభావితం చేయడం.",
+                            hi: "अपनी भावनाओं को पहचानना, समझना और प्रबंधित करना, और दूसरों की भावनाओं को प्रभावित करना।"
+                        },
+                        icon: "🧠" 
+                    },
+                    { 
+                        skill: { en: "Giving & Receiving Feedback", te: "ఫీడ్‌బ్యాక్ ఇవ్వడం & స్వీకరించడం", hi: "प्रतिक्रिया देना और प्राप्त करना" }, 
+                        explanation: { 
+                            en: "Providing constructive criticism respectfully and being open to receiving it from others for personal growth.", 
+                            te: "నిర్మాణాత్మక విమర్శలను గౌరవప్రదంగా అందించడం మరియు వ్యక్తిగత అభివృద్ధి కోసం ఇతరుల నుండి దానిని స్వీకరించడానికి సిద్ధంగా ఉండటం.",
+                            hi: "रचनात्मक आलोचना सम्मानपूर्वक प्रदान करना और व्यक्तिगत विकास के लिए इसे दूसरों से प्राप्त करने के लिए खुला रहना।"
+                        },
+                        icon: "💬" 
+                    },
+                    { 
+                        skill: { en: "Delegation", te: "అప్పగించడం", hi: "प्रतिनिधिमंडल" }, 
+                        explanation: { 
+                            en: "Effectively assigning tasks and responsibilities to others.", 
+                            te: "ఇతరులకు పనులు మరియు బాధ్యతలను సమర్థవంతంగా అప్పగించడం.",
+                            hi: "दूसरों को कार्य और जिम्मेदारियां प्रभावी ढंग से सौंपना।"
+                        },
+                        icon: "📤" 
+                    }
+                ]
+            }
+        ];
+
+        // Translation dictionary for fixed UI texts
+        const uiText = {
+            'header-subtitle': {
+                en: "Interactive flashcards for core professional competencies.",
+                te: "ముఖ్యమైన వృత్తిపరమైన నైపుణ్యాల కోసం ఇంటరాక్టివ్ ఫ్లాష్‌కార్డులు.",
+                hi: "मुख्य पेशेवर दक्षताओं के लिए इंटरैक्टिव फ्लैशकार्ड।"
+            },
+            'click-to-see': {
+                en: "Tap to Flip",
+                te: "తిప్పడానికి నొక్కండి",
+                hi: "पलटने के लिए टैप करें"
+            },
+            'language': {
+                en: "Language:",
+                te: "భాష:",
+                hi: "भाषा:"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            // Save preference to localStorage (optional, but good practice)
+            localStorage.setItem('softSkillsLang', lang);
+            renderWorkflow();
+            updateUIText();
+        }
+
+        function updateUIText() {
+            // Update the static header subtitle
+            const subtitle = document.getElementById('header-subtitle');
+            if (subtitle) {
+                subtitle.textContent = uiText['header-subtitle'][currentLang];
+            }
+        }
+        
+        // Initial setup for the language selector
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedLang = localStorage.getItem('softSkillsLang');
+            const selector = document.getElementById('lang-selector');
+
+            if (savedLang && ['en', 'te', 'hi'].includes(savedLang)) {
+                currentLang = savedLang;
+                selector.value = savedLang;
+            }
+
+            selector.addEventListener('change', (e) => {
+                setLanguage(e.target.value);
+            });
+            
+            // Initial render
+            renderWorkflow();
+            updateUIText();
+        });
+
+
+        // The array of colorful background classes to cycle through
+        const frontColors = [
+            'bg-blue-100', 
+            'bg-pink-100', 
+            'bg-yellow-100', 
+            'bg-indigo-100', 
+            'bg-red-100', 
+            'bg-green-100', 
+            'bg-purple-100',
+            'bg-teal-100'
+        ];
+
+        function createFlashcard(data, index) {
+            const skillText = data.skill[currentLang] || data.skill['en'];
+            const explanationText = data.explanation[currentLang] || data.explanation['en'];
+            const clickPrompt = uiText['click-to-see'][currentLang];
+            const icon = data.icon; 
+
+            // Use the index to select a colorful background class
+            const frontColorClass = frontColors[index % frontColors.length]; 
+
+            const cardElement = document.createElement('div');
+            cardElement.className = 'flashcard w-full h-full card-shadow';
+            
+            // Front Face (Skill Name)
+            const front = document.createElement('div');
+            front.style.width = "320px";
+            front.style.height = "220px";
+            front.style.backgroundColor = "lightblue";
+            front.style.color = "white"; // CSS 'color' is 'color' in JS
+            front.style.padding = "5px";
+
+            front.className = `flashcard-face flashcard-front ${frontColorClass} border-2 border-gray-300`;
+            front.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-900 mb-4">${skillText}</h3>
+                <span class="text-6xl mb-6">${icon}</span> 
+                <div class="mt-auto flex flex-col items-center justify-center pt-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary animate-pulse-subtle" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                    </svg>
+                    <p class="text-sm font-semibold text-gray-600 mt-1">${clickPrompt}</p>
+                </div>
+            `;
+
+            // Back Face (Definition/Explanation)
+            const back = document.createElement('div');
+            back.style.width = "320px";
+            back.style.height = "220px";
+            back.style.backgroundColor = "white";
+            back.style.color = "white"; // CSS 'color' is 'color' in JS
+            back.style.padding = "5px";
+
+            back.className = 'flashcard-face flashcard-back';
+            back.innerHTML = `
+                <h3 class="text-xl font-bold mb-3" style="color: #000000;">${skillText}</h3>
+                <p class="text-base font-light leading-relaxed" style="color: #000000;">${explanationText}</p>
+                <span class="text-5xl mt-6 opacity-50">${icon}</span> 
+            `;
+
+            cardElement.appendChild(front);
+            cardElement.appendChild(back);
+
+            cardElement.addEventListener('click', () => {
+                cardElement.classList.toggle('is-flipped');
+            });
+
+            const cardWrapper = document.createElement('div');
+            cardWrapper.className = 'p-1 flex justify-center';
+            cardWrapper.appendChild(cardElement);
+
+            return cardWrapper;
+        }
+
+        function renderWorkflow() {
+            const container = document.getElementById('workflow-container');
+            container.innerHTML = ''; // Clear existing content
+
+            flashcardData.forEach((group, groupIndex) => {
+                // Unique ID for the content section
+                const contentId = `content-${groupIndex}`;
+                
+                // Determine text based on currentLang, fallback to 'en'
+                const groupTitle = group.skillGroup[currentLang] || group.skillGroup['en'];
+                const groupDescription = group.description[currentLang] || group.description['en'];
+
+                // 1. Create Group Header (Accordion Toggle)
+                const groupHeader = document.createElement('div');
+                groupHeader.className = `card-group-title p-5 mb-2 rounded-lg text-white ${group.color} card-shadow text-center border-2 border-white/70 cursor-pointer flex justify-between items-center`;
+                groupHeader.setAttribute('data-target', contentId); // Link to content section
+                
+                groupHeader.innerHTML = `
+                    <div class="flex-grow text-center">
+                        <h2 class="text-2xl font-bold">${groupTitle}</h2>
+                        <p class="mt-1 text-sm opacity-90">${groupDescription}</p>
+                    </div>
+                    <svg id="arrow-${contentId}" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 ml-4 transition-transform rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                `;
+                
+                // Attach click listener to the header
+                groupHeader.addEventListener('click', (e) => {
+                    const targetId = groupHeader.getAttribute('data-target');
+                    const targetContent = document.getElementById(targetId);
+                    const targetArrow = document.getElementById(`arrow-${targetId}`);
+
+                    if (targetContent && targetArrow) {
+                        // Toggle the collapsed state on the content wrapper
+                        targetContent.classList.toggle('collapsed');
+                        // Toggle the rotation on the arrow icon
+                        targetArrow.classList.toggle('rotate-180');
+                    }
+                });
+                
+                container.appendChild(groupHeader);
+
+                // 2. Create Collapsible Wrapper
+                const collapsibleWrapper = document.createElement('div');
+                collapsibleWrapper.id = contentId;
+                // Start COLLAPSED by adding the 'collapsed' class initially
+                collapsibleWrapper.className = 'collapsible-content collapsed'; 
+
+                // 3. Create Grid Section for Cards (Moved inside the wrapper)
+                const cardSection = document.createElement('div');
+                cardSection.className = 'workflow-section grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-8 mb-4';
+
+                group.cards.forEach((card, index) => { 
+                    const cardWrapper = document.createElement('div');
+                    cardWrapper.className = 'min-h-[22rem]'; 
+                    cardWrapper.appendChild(createFlashcard(card, index));
+                    cardSection.appendChild(cardWrapper);
+                });
+                
+                collapsibleWrapper.appendChild(cardSection);
+                container.appendChild(collapsibleWrapper);
+            });
+        }
+    </script>
+
+</body>
+</html>

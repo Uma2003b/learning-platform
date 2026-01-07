@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Rural IT Hub</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        .box {
+            width: 520px;
+            margin: 40px auto;
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+        }
+        input, select, button, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        label { display:block; margin-top:12px; font-weight:600; }
+        .inline-group { display:flex; gap:10px; }
+        .inline-group > * { flex:1; }
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .note { font-size:13px; color:#666; margin-top:8px; }
+        .success { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .error { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Register</h2>
+    
+    <div id="message"></div>
+
+    <form id="registerForm">
+        <label>Full Name</label>
+        <input type="text" name="full_name" placeholder="Enter your full name" required>
+
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create a password" required>
+
+        <label>Phone</label>
+        <input type="text" name="phone" placeholder="Enter your phone number" required>
+
+        <label>Role</label>
+        <select name="role" required>
+            <option value="" disabled selected>Select your role</option>
+            <option>Student</option>
+            <option>Instructor</option>
+            <option>Admin</option>
+        </select>
+
+        <label>Education Level</label>
+        <select name="education_level" required>
+            <option value="" disabled selected>Select education level</option>
+            <option>High School</option>
+            <option>Diploma</option>
+            <option>Bachelors</option>
+            <option>Masters</option>
+            <option>PhD</option>
+            <option>Other</option>
+        </select>
+
+        <label>Experience Level</label>
+        <select name="experience_level" required>
+            <option value="" disabled selected>Select experience level</option>
+            <option>None</option>
+            <option>0-1 years</option>
+            <option>1-3 years</option>
+            <option>3-5 years</option>
+            <option>5+ years</option>
+        </select>
+
+        <div class="inline-group">
+            <div>
+                <label>Country</label>
+                <select name="country" required>
+                    <option value="" disabled selected>Select country</option>
+                    <option>India</option>
+                    <option>USA</option>
+                    <option>UK</option>
+                    <option>Australia</option>
+                    <option>Other</option>
+                </select>
+            </div>
+            <div>
+                <label>Timezone</label>
+                <select name="timezone" required>
+                    <option value="" disabled selected>Select timezone</option>
+                    <option>UTC</option>
+                    <option>UTC+5:30 (IST)</option>
+                    <option>UTC+1 (CET)</option>
+                    <option>UTC-5 (EST)</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Learning Goal</label>
+        <textarea name="learning_goal" placeholder="What do you hope to achieve?" required></textarea>
+
+        <div class="note">By registering, you agree to our terms and conditions.</div>
+
+        <button type="submit">Register</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Show loading message
+    document.getElementById('message').innerHTML = '<div style="background: #e0f2fe; color: #01579b; padding: 15px; border-radius: 5px; margin-bottom: 20px;">Creating your account...</div>';
+    
+    try {
+        const response = await fetch('http://localhost:5000/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams(data)
+        });
+        
+        const result = await response.text();
+        
+        if (response.ok) {
+            let responseData;
+            try {
+                responseData = JSON.parse(result);
+                if (responseData.message && responseData.message.includes('successful')) {
+                    showSuccessMessage(data.full_name, data.email);
+                    return;
+                }
+            } catch (e) {
+                if (result.includes('Registration successful') || result.includes('successfully registered')) {
+                    showSuccessMessage(data.full_name, data.email);
+                    return;
+                }
+            }
+            
+            document.getElementById('message').innerHTML = '<div class="error">Unexpected response format. Please try again.</div>';
+        } else {
+            try {
+                const errorData = JSON.parse(result);
+                document.getElementById('message').innerHTML = '<div class="error">' + (errorData.error || 'Registration failed. Please try again.') + '</div>';
+            } catch {
+                if (result.includes('already exists')) {
+                    document.getElementById('message').innerHTML = '<div class="error">Email already exists. Please use a different email.</div>';
+                } else if (result.includes('required')) {
+                    document.getElementById('message').innerHTML = '<div class="error">Please fill in all required fields</div>';
+                } else {
+                    document.getElementById('message').innerHTML = '<div class="error">Registration failed. Please try again.</div>';
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Network error:', error);
+        document.getElementById('message').innerHTML = '<div class="error">Network error: Cannot connect to server. Please ensure the server is running on port 5000.</div>';
+    }
+});
+
+function showSuccessMessage(userName, userEmail) {
+    document.querySelector('.box').innerHTML = `
+        <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+            <div style="font-size: 48px; margin-bottom: 20px;">🎉</div>
+            <h3 style="color: #155724; font-size: 28px; margin-bottom: 15px; font-weight: bold;">Welcome ${userName}!</h3>
+            <p style="color: #155724; font-size: 18px; margin-bottom: 20px; line-height: 1.6;">Your registration is pending approval!</p>
+            <div style="background: rgba(21, 87, 36, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <p style="color: #155724; font-size: 16px; margin-bottom: 15px;">📧 Account created for: ${userEmail}</p>
+                <p style="color: #155724; font-size: 16px;">Please wait for admin approval before signing in.</p>
+            </div>
+            <div style="margin-top: 25px;">
+                <p style="color: #155724; font-size: 14px; font-style: italic;">🕰️ Awaiting admin approval!</p>
+            </div>
+            <button onclick="window.location.href='index.html'" style="background: #16a34a; color: white; border: none; padding: 12px 24px; border-radius: 6px; margin-top: 20px; cursor: pointer; font-size: 16px;">Back to Home</button>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

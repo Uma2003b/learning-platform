@@ -1,0 +1,490 @@
+{
+  "assessments": {
+    "table_name": "Assessments",
+    "form_title": "Add New Assessment",
+    "fields": {
+      "name": {
+        "label": "Assessment Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter assessment name"
+      },
+      "course": {
+        "label": "Course",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter course name"
+      },
+      "type": {
+        "label": "Type",
+        "type": "select",
+        "required": true,
+        "options": ["Quiz", "Assignment", "Project", "Exam"],
+        "default": "Assignment"
+      },
+      "due_date": {
+        "label": "Due Date",
+        "type": "date",
+        "required": false,
+        "format": "dd-mm-yyyy"
+      },
+      "github_url": {
+        "label": "GitHub URL",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://github.com/..."
+      },
+      "document_url": {
+        "label": "Document URL",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://..."
+      },
+      "instructions": {
+        "label": "Instructions",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Enter assessment instructions"
+      },
+      "total_marks": {
+        "label": "Total Marks",
+        "type": "number",
+        "required": false,
+        "default": 100,
+        "min": 1
+      },
+      "passing_marks": {
+        "label": "Passing Marks",
+        "type": "number",
+        "required": false,
+        "default": 60,
+        "min": 1
+      },
+      "rubric": {
+        "label": "Rubric",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Enter grading rubric"
+      },
+      "estimated_time": {
+        "label": "Estimated Time",
+        "type": "text",
+        "required": false,
+        "placeholder": "e.g., 2 hours"
+      },
+      "difficulty_level": {
+        "label": "Difficulty Level",
+        "type": "select",
+        "required": false,
+        "options": ["Easy", "Medium", "Hard"],
+        "default": "Medium"
+      }
+    }
+  },
+  "attendance": {
+    "table_name": "Attendance Records",
+    "form_title": "Mark Attendance",
+    "fields": {
+      "student_name": {
+        "label": "Student Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter student name"
+      },
+      "course": {
+        "label": "Course",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter course name"
+      },
+      "session_name": {
+        "label": "Session Name",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter session name"
+      },
+      "attendance_date": {
+        "label": "Date",
+        "type": "date",
+        "required": true,
+        "format": "dd-mm-yyyy"
+      },
+      "status": {
+        "label": "Status",
+        "type": "select",
+        "required": true,
+        "options": ["Present", "Absent", "Late", "Excused"]
+      },
+      "student_email": {
+        "label": "Student Email",
+        "type": "email",
+        "required": false,
+        "placeholder": "student@example.com"
+      },
+      "join_time": {
+        "label": "Join Time",
+        "type": "time",
+        "required": false,
+        "format": "--:--"
+      },
+      "leave_time": {
+        "label": "Leave Time",
+        "type": "time",
+        "required": false,
+        "format": "--:--"
+      },
+      "participation_score": {
+        "label": "Participation Score",
+        "type": "number",
+        "required": false,
+        "default": 0,
+        "min": 0,
+        "max": 100
+      },
+      "notes": {
+        "label": "Notes",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Additional notes"
+      }
+    }
+  },
+  "certifications": {
+    "table_name": "Certifications",
+    "form_title": "Add New Certificate",
+    "fields": {
+      "name": {
+        "label": "Certificate Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter certificate name"
+      },
+      "course": {
+        "label": "Course",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter course name"
+      },
+      "status": {
+        "label": "Status",
+        "type": "select",
+        "required": false,
+        "options": ["In Progress", "Awarded", "Expired"],
+        "default": "In Progress"
+      },
+      "progress": {
+        "label": "Progress (%)",
+        "type": "number",
+        "required": false,
+        "default": 0,
+        "min": 0,
+        "max": 100
+      },
+      "requirements": {
+        "label": "Requirements",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Enter certificate requirements"
+      },
+      "certificate_url": {
+        "label": "Certificate URL",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://..."
+      },
+      "issued_date": {
+        "label": "Issued Date",
+        "type": "date",
+        "required": false,
+        "format": "dd-mm-yyyy"
+      },
+      "expiry_date": {
+        "label": "Expiry Date",
+        "type": "date",
+        "required": false,
+        "format": "dd-mm-yyyy"
+      },
+      "badge_url": {
+        "label": "Badge URL",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://..."
+      }
+    }
+  },
+  "materials": {
+    "table_name": "Learning Materials",
+    "form_title": "Add New Material",
+    "fields": {
+      "name": {
+        "label": "Material Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter material name"
+      },
+      "course": {
+        "label": "Course",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter course name"
+      },
+      "type": {
+        "label": "Type",
+        "type": "select",
+        "required": true,
+        "options": ["PDF", "Code", "Link", "Video", "Document"]
+      },
+      "file_url": {
+        "label": "File URL",
+        "type": "url",
+        "required": true,
+        "placeholder": "https://..."
+      },
+      "description": {
+        "label": "Description",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Enter material description"
+      },
+      "file_size": {
+        "label": "File Size",
+        "type": "text",
+        "required": false,
+        "placeholder": "e.g., 2.5 MB"
+      },
+      "tags": {
+        "label": "Tags",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter tags separated by commas"
+      },
+      "difficulty_level": {
+        "label": "Difficulty Level",
+        "type": "select",
+        "required": false,
+        "options": ["Beginner", "Intermediate", "Advanced"],
+        "default": "Beginner"
+      }
+    }
+  },
+  "recordings": {
+    "table_name": "Session Recordings",
+    "form_title": "Add New Recording",
+    "fields": {
+      "title": {
+        "label": "Recording Title",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter recording title"
+      },
+      "course": {
+        "label": "Course",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter course name"
+      },
+      "recording_date": {
+        "label": "Recording Date",
+        "type": "date",
+        "required": true,
+        "format": "dd-mm-yyyy"
+      },
+      "duration": {
+        "label": "Duration",
+        "type": "text",
+        "required": false,
+        "placeholder": "e.g., 1 hour 30 minutes"
+      },
+      "video_url": {
+        "label": "Video URL",
+        "type": "url",
+        "required": true,
+        "placeholder": "https://..."
+      },
+      "description": {
+        "label": "Description",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Enter recording description"
+      },
+      "thumbnail_url": {
+        "label": "Thumbnail URL",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://..."
+      },
+      "topics_covered": {
+        "label": "Topics Covered",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "List topics covered in the recording"
+      },
+      "quality": {
+        "label": "Quality",
+        "type": "select",
+        "required": false,
+        "options": ["720p", "1080p", "4K"],
+        "default": "1080p"
+      },
+      "views": {
+        "label": "Views",
+        "type": "number",
+        "required": false,
+        "default": 0,
+        "min": 0
+      }
+    }
+  },
+  "sessions": {
+    "table_name": "Sessions",
+    "form_title": "Add New Session",
+    "fields": {
+      "title": {
+        "label": "Session Title",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter session title"
+      },
+      "instructor": {
+        "label": "Instructor Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter instructor name"
+      },
+      "session_date": {
+        "label": "Date",
+        "type": "date",
+        "required": true,
+        "format": "dd-mm-yyyy"
+      },
+      "session_time": {
+        "label": "Time",
+        "type": "time",
+        "required": true,
+        "format": "--:--"
+      },
+      "description": {
+        "label": "Description",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Enter session description"
+      },
+      "duration": {
+        "label": "Duration",
+        "type": "text",
+        "required": false,
+        "placeholder": "e.g., 2 hours"
+      },
+      "zoom_link": {
+        "label": "Zoom Link",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://zoom.us/..."
+      },
+      "meeting_id": {
+        "label": "Meeting ID",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter meeting ID"
+      },
+      "passcode": {
+        "label": "Passcode",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter meeting passcode"
+      },
+      "status": {
+        "label": "Status",
+        "type": "select",
+        "required": false,
+        "options": ["Scheduled", "Live", "Completed", "Cancelled"],
+        "default": "Scheduled"
+      }
+    }
+  },
+  "submissions": {
+    "table_name": "Assignment Submissions",
+    "form_title": "Add New Submission",
+    "fields": {
+      "assessment_id": {
+        "label": "Assessment",
+        "type": "select",
+        "required": false,
+        "placeholder": "Select assessment"
+      },
+      "student_name": {
+        "label": "Student Name",
+        "type": "text",
+        "required": true,
+        "placeholder": "Enter student name"
+      },
+      "file_name": {
+        "label": "File Name",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter file name"
+      },
+      "colab_link": {
+        "label": "Colab Link",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://colab.research.google.com/..."
+      },
+      "status": {
+        "label": "Status",
+        "type": "select",
+        "required": false,
+        "options": ["Submitted", "Under Review", "Graded", "Resubmit Required"],
+        "default": "Submitted"
+      },
+      "grade": {
+        "label": "Grade",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter grade"
+      },
+      "feedback": {
+        "label": "Feedback",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Enter feedback"
+      },
+      "student_email": {
+        "label": "Student Email",
+        "type": "email",
+        "required": false,
+        "placeholder": "student@example.com"
+      },
+      "file_url": {
+        "label": "File URL",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://..."
+      },
+      "github_link": {
+        "label": "GitHub Link",
+        "type": "url",
+        "required": false,
+        "placeholder": "https://github.com/..."
+      },
+      "submission_notes": {
+        "label": "Notes",
+        "type": "textarea",
+        "required": false,
+        "placeholder": "Additional notes"
+      },
+      "graded_at": {
+        "label": "Graded At",
+        "type": "datetime",
+        "required": false,
+        "format": "dd-mm-yyyy --:--"
+      },
+      "graded_by": {
+        "label": "Graded By",
+        "type": "text",
+        "required": false,
+        "placeholder": "Enter grader name"
+      }
+    }
+  }
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen AI for Rural Empowerment</title>
+    <!-- Load Tailwind CSS -->
+    <!-- <script src="https://cdn.tailwindcss.com"></script> -->
+    <!-- Configure Tailwind to use the Inter font and a custom color palette -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#10567F', // Deep, professional blue
+                        'secondary-green': '#58C9B9', // Teal/Mint accent
+                        'light-bg': '#F7F9FC', // Very light gray background
+                        'dark-text': '#1F2937', // Dark gray text
+                        'accent-orange': '#FF8C42', // New color for emphasis
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* General custom styling for better aesthetics */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F9FC;
+        }
+        .section-header {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background-color: #58C9B9;
+            border-radius: 9999px;
+        }
+        .card-icon {
+            color: #10567F;
+            transition: transform 0.3s ease;
+        }
+        .solution-card:hover .card-icon {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-16 pb-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center">
+            <!-- Text Content -->
+            <div class="w-full lg:w-1/2 lg:pr-12 mb-10 lg:mb-0">
+                <span class="text-accent-orange font-semibold uppercase tracking-widest text-sm">Skills for a Digital Frontier</span>
+                <h2 class="mt-2 text-5xl font-extrabold text-dark-text tracking-tighter sm:text-6xl">
+                    Empowering the Next Generation of Rural Leaders
+                </h2>
+                <p class="mt-6 text-xl text-gray-600 leading-relaxed">
+                    For students, rural youth, and second-generation farmers, Generative AI is the key to creating localized solutions. Learn to harness AI to optimize crop yields, improve community health services, and launch high-tech local businesses right where you live.
+                </p>
+                <div class="mt-8">
+                    <a href="#prompt-generator" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white bg-secondary-green hover:bg-opacity-90 transition duration-300 transform hover:scale-105">
+                        Enroll in Free Gen AI Courses Today
+                    </a>
+                </div>
+            </div>
+            <!-- Placeholder Image (Rural Youth with Laptop and Data Overlay) -->
+            <div class="w-full lg:w-1/2">
+                <img src="https://placehold.co/600x400/FF8C42/ffffff?text=Rural+Youth+Learning+AI" 
+                     alt="Illustration of a young farmer or student using a tablet with Gen AI visual overlays, symbolizing tech literacy." 
+                     class="w-full h-auto object-cover rounded-2xl shadow-2xl transition duration-500 hover:shadow-accent-orange/50" 
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/FF8C42/ffffff?text=Rural+Youth+Learning+AI';">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section: Challenge to Prompt Generator -->
+    <section id="prompt-generator" class="py-20 bg-secondary-green/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-bold text-dark-text section-header mx-auto">
+                Challenge-to-Prompt Converter
+            </h3>
+            <p class="mt-4 text-lg text-gray-700 mb-8">
+                Enter a specific challenge facing your farm or community. We will instantly generate three specialized Gen AI prompts designed to help you solve it.
+            </p>
+
+            <div class="bg-white p-8 rounded-xl shadow-2xl">
+                <!-- Input Area -->
+                <label for="ruralChallenge" class="block text-left text-xl font-semibold text-primary-blue mb-3">
+                    Describe Your Rural Challenge:
+                </label>
+                <textarea id="ruralChallenge" rows="4" placeholder="Example: 'My farm is experiencing inconsistent crop yields due to unpredictable rainfall, and I need a better irrigation schedule.'" 
+                          class="w-full p-4 border-2 border-primary-blue/20 rounded-lg focus:ring-primary-blue focus:border-primary-blue transition duration-200 text-dark-text resize-none"></textarea>
+                
+                <button onclick="generatePrompts()" 
+                        class="mt-6 w-full md:w-auto px-8 py-3 border border-transparent text-lg font-bold rounded-full shadow-lg text-white bg-accent-orange hover:bg-opacity-90 transition duration-300 transform hover:scale-[1.02]">
+                    Generate Gen AI Prompts
+                </button>
+
+                <!-- Output Area -->
+                <div id="promptResults" class="mt-10 text-left hidden">
+                    <h4 class="2xl font-bold text-dark-text mb-4">
+                        Your Personalized Solution Prompts:
+                    </h4>
+                    <div id="promptsList" class="space-y-4">
+                        <!-- Prompts will be inserted here -->
+                    </div>
+                </div>
+                <p id="errorFeedback" class="mt-4 text-red-600 font-medium hidden">Please enter a description of your challenge first.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function generatePrompts() {
+            const challengeInput = document.getElementById('ruralChallenge');
+            const challenge = challengeInput.value.toLowerCase().trim();
+            const resultsDiv = document.getElementById('promptResults');
+            const promptsList = document.getElementById('promptsList');
+            const errorFeedback = document.getElementById('errorFeedback');
+            promptsList.innerHTML = '';
+            resultsDiv.classList.add('hidden');
+            errorFeedback.classList.add('hidden');
+
+            if (!challenge) {
+                errorFeedback.classList.remove('hidden');
+                return;
+            }
+
+            let category = 'general';
+            let prompts = [];
+
+            // Simple keyword analysis to categorize the challenge
+            if (challenge.includes('crop') || challenge.includes('yield') || challenge.includes('irrigation') || challenge.includes('soil') || challenge.includes('farm')) {
+                category = 'agriculture';
+            } else if (challenge.includes('business') || challenge.includes('market') || challenge.includes('sales') || challenge.includes('startup') || challenge.includes('grant')) {
+                category = 'economic';
+            } else if (challenge.includes('school') || challenge.includes('tutor') || challenge.includes('education') || challenge.includes('lesson')) {
+                category = 'education';
+            } else if (challenge.includes('health') || challenge.includes('doctor') || challenge.includes('access') || challenge.includes('remote')) {
+                category = 'healthcare';
+            }
+
+            // Generate specialized prompts based on category
+            switch (category) {
+                case 'agriculture':
+                    prompts = [
+                        { title: 'Data Synthesis Prompt', text: 'Act as a Precision Agriculture Analyst. Synthesize the following soil health report, recent weather patterns (drought/flood), and my irrigation system specs to recommend the optimal fertilizer blend and watering schedule for maximum yield on my farm. [Insert key data points here].' },
+                        { title: 'Climate Adaptation Prompt', text: 'Generate three detailed, low-cost crop rotation strategies specifically designed for a changing climate in a region characterized by [mention region/climate]. Focus on water efficiency and pest resistance.' },
+                        { title: 'Resource Creation Prompt', text: 'Draft a simple, step-by-step Standard Operating Procedure (SOP) for new farmhands on safely operating and maintaining our [mention equipment type] tractor, using clear, non-technical language.' }
+                    ];
+                    break;
+                case 'economic':
+                    prompts = [
+                        { title: 'Market Analysis Prompt', text: 'I am launching a small business selling [mention product/service] in a town with [mention population/demographics]. Create a SWOT analysis and suggest three unique low-budget marketing strategies optimized for rural social media engagement.' },
+                        { title: 'Grant Proposal Outline Prompt', text: 'Outline a persuasive, five-section proposal for a government grant to fund a [mention project type, e.g., community fiber optic installation or local food co-op]. The target audience is [mention funding agency].' },
+                        { title: 'Product Naming/Branding Prompt', text: 'Generate 10 creative, memorable, and locally relevant names and corresponding 5-word taglines for a business that [describe the business activity].' }
+                    ];
+                    break;
+                case 'education':
+                    prompts = [
+                        { title: 'Lesson Plan Prompt', text: 'Act as a high school teacher. Create a 45-minute lesson plan, including an engaging activity and assessment questions, to explain the concept of [mention topic, e.g., calculus, local history] to a class with varying digital literacy levels.' },
+                        { title: 'Study Guide Prompt', text: 'Based on the textbook chapter on [mention subject/chapter], generate a personalized study guide focused on the most challenging concepts, presented as a series of 10 Q&A flashcards and two mnemonic devices.' },
+                        { title: 'Career Exploration Prompt', text: 'Analyze the job requirements for a "Remote Data Entry Specialist" and a "Local Vet Tech." Draft a resume summary tailored for a rural youth applying for both, highlighting transferable skills.' }
+                    ];
+                    break;
+                case 'healthcare':
+                    prompts = [
+                        { title: 'Patient Education Summary Prompt', text: 'Simplify this complex medical brochure about [mention illness/treatment] into a friendly, easy-to-read one-page summary designed for rural community members with limited health literacy.' },
+                        { title: 'Tele-Health Triage Prompt', text: 'As a Gen AI assistant, list five key questions a remote healthcare worker should ask a patient reporting symptoms of [mention symptoms] to effectively triage their need for an in-person visit.' },
+                        { title: 'Community Outreach Prompt', text: 'Create three short, culturally sensitive social media posts promoting a new local mental health hotline. Write the posts in both English and [mention local language, e.g., Spanish].' }
+                    ];
+                    break;
+                default:
+                    prompts = [
+                        { title: 'Problem Definition Prompt', text: 'Analyze the challenge I am facing: "' + challengeInput.value.trim() + '". Restate the core problem clearly in three bullet points and suggest two potential low-tech and two high-tech solutions.' },
+                        { title: 'Resource Identification Prompt', text: 'Based on this challenge, identify three non-profit organizations or government programs that could potentially offer funding or expertise in the [closest relevant sector] in the [mention region/country] area.' },
+                        { title: 'Creative Brainstorming Prompt', text: 'Brainstorm ten creative, unique ways a local student or farmer could use their Gen AI skills to generate supplemental income related to "' + challengeInput.value.trim() + '".' }
+                    ];
+            }
+
+            // Display the generated prompts
+            prompts.forEach((prompt, index) => {
+                const promptItem = document.createElement('div');
+                promptItem.className = 'p-5 bg-light-bg rounded-lg shadow-inner border border-secondary-green/50';
+                promptItem.innerHTML = `
+                    <h5 class="text-lg font-bold text-accent-orange mb-2">${index + 1}. ${prompt.title}</h5>
+                    <p class="text-dark-text font-mono text-sm leading-relaxed whitespace-pre-wrap">${prompt.text}</p>
+                    <button class="mt-3 text-sm text-primary-blue hover:text-secondary-green transition duration-200 font-semibold" onclick="copyPrompt(this)">
+                        Copy Prompt
+                    </button>
+                    <textarea class="absolute -top-96 opacity-0" id="promptText${index}">${prompt.text}</textarea>
+                `;
+                promptsList.appendChild(promptItem);
+            });
+
+            resultsDiv.classList.remove('hidden');
+        }
+
+        function copyPrompt(button) {
+            // Find the corresponding textarea (the hidden prompt text)
+            const textAreaId = button.nextElementSibling.id;
+            const textArea = document.getElementById(textAreaId);
+            
+            // Select and copy the text
+            textArea.select();
+            document.execCommand('copy'); 
+            
+            // Provide feedback
+            button.textContent = 'Copied!';
+            setTimeout(() => {
+                button.textContent = 'Copy Prompt';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

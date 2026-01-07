@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rural-IT-Hub Learning Platform</title>
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Load Custom CSS -->
+    <link rel="stylesheet" href="static/custom.css">
+    <link rel="stylesheet" href="static/styles.css">
+    <link rel="stylesheet" href="static/platform-global.css">
+</head>
+<body class="platform-body">
+    
+    <!-- Main Application Container -->
+    <div id="mainAppContainer" class="platform-container">
+        
+        <!-- Navigation (Sidebar on Desktop, Top Bar on Mobile) -->
+        <nav id="sidebar" class="platform-sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <img src="static/images/ruralitlogo.jpg" alt="Rural IT Hub Logo" class="logo-img">
+                    <h1 class="logo-text">Rural-IT-Hub </h1>
+                </div>
+                <button id="menuToggle" class="menu-toggle">
+                    <svg class="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+
+            <ul id="menuList" class="nav-menu">
+                <!-- Navigation Items - Mapped to view IDs -->
+                <li class="nav-item" id="homePageNav"><a href="#" class="nav-link"><i data-lucide="home" class="nav-icon"></i>Home Page</a></li>
+                <li class="nav-item" data-view="dashboardView"><a href="#" class="nav-link"><i data-lucide="layout-dashboard" class="nav-icon"></i>Dashboard</a></li>
+                <li class="nav-item" data-view="sessionsView"><a href="#" class="nav-link"><i data-lucide="calendar-check" class="nav-icon"></i>Session Details</a></li>
+                <li class="nav-item" data-view="materialView"><a href="#" class="nav-link"><i data-lucide="book-open-text" class="nav-icon"></i>Study Material</a></li>
+                <li class="nav-item" data-view="recordingsView"><a href="#" class="nav-link"><i data-lucide="monitor-play" class="nav-icon"></i>Session Recordings</a></li>
+                <li class="nav-item" data-view="attendanceView"><a href="#" class="nav-link"><i data-lucide="clipboard-list" class="nav-icon"></i>Attendance</a></li>
+                <li class="nav-item" data-view="assessmentsView"><a href="#" class="nav-link"><i data-lucide="graduation-cap" class="nav-icon"></i>Assessments</a></li>
+                <li class="nav-item" data-view="certificationView"><a href="#" class="nav-link"><i data-lucide="award" class="nav-icon"></i>Certifications</a></li>
+                <li class="nav-item" data-view="codeRunnerView"><a href="#" class="nav-link nav-link-special"><i data-lucide="terminal" class="nav-icon"></i>Run My Code</a></li>
+                <li class="nav-item" data-view="microlearningView"><a href="#" class="nav-link nav-link-special"><i data-lucide="terminal" class="nav-icon"></i>Micro Learning</a></li>
+                
+                <!-- NEW: Admin Panel -->
+                <li class="nav-item hidden" data-view="adminView" id="adminNav"><a href="#" class="nav-link nav-link-admin"><i data-lucide="shield" class="nav-icon"></i>Admin Panel</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="content" class="main-content">
+
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-text">
+                    <span class="header-title">Rural-IT-Hub Learning Platform</span>
+                    <span class="header-subtitle">Welcome to your learning dashboard</span>
+                </div>
+                <button id="logoutBtn" style="background-color: #dc2626; color: white; padding: 0.5rem 1rem; border: none; border-radius: 0.5rem; cursor: pointer; font-weight: 500; display: flex; align-items: center; gap: 0.5rem;">
+                    <i data-lucide="log-out" style="width: 1rem; height: 1rem;"></i>
+                    Logout
+                </button>
+            </header>
+
+            <!-- Dynamic Content Views -->
+
+            <!-- 1. Dashboard View (Enhanced with structure sections) -->
+            <section id="dashboardView" class="view hidden">
+                <h2 class="section-title">Dashboard Overview</h2>
+                <p class="section-subtitle">Welcome back! Here's a summary of your progress.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-content"><i data-lucide="clock" class="stat-icon stat-icon-primary"></i><div class="stat-text"><p class="stat-label">Total Hours</p><p class="stat-value">45<span class="stat-unit"> hrs</span></p></div></div></div>
+                    <div class="stat-card"><div class="stat-content"><i data-lucide="check-circle" class="stat-icon stat-icon-secondary"></i><div class="stat-text"><p class="stat-label">Completion Rate</p><p class="stat-value">85<span class="stat-unit">%</span></p></div></div></div>
+                    <div class="stat-card"><div class="stat-content"><i data-lucide="trending-up" class="stat-icon stat-icon-accent"></i><div class="stat-text"><p class="stat-label">Average Score</p><p class="stat-value">92<span class="stat-unit">/100</span></p></div></div></div>
+                    <div class="stat-card"><div class="stat-content"><i data-lucide="award" class="stat-icon stat-icon-indigo"></i><div class="stat-text"><p class="stat-label">Certifications</p><p class="stat-value">1 / 3</p></div></div></div>
+                </div>
+
+                <!-- Dashboard Structure Sections -->
+                <div class="dashboard-sections">
+                    <div class="dashboard-section">
+                        <h3 class="dashboard-section-title"><i data-lucide="calendar-check" class="dashboard-icon"></i>Sessions</h3>
+                        <div id="dashboardSessions" class="dashboard-content">Loading sessions...</div>
+                    </div>
+                    
+                    <div class="dashboard-section">
+                        <h3 class="dashboard-section-title"><i data-lucide="graduation-cap" class="dashboard-icon"></i>Assessments</h3>
+                        <div id="dashboardAssessments" class="dashboard-content">Loading assessments...</div>
+                    </div>
+                    
+                    <div class="dashboard-section">
+                        <h3 class="dashboard-section-title"><i data-lucide="clipboard-list" class="dashboard-icon"></i>Attendance</h3>
+                        <div id="dashboardAttendance" class="dashboard-content">Loading attendance...</div>
+                    </div>
+                    
+                    <div class="dashboard-section">
+                        <h3 class="dashboard-section-title"><i data-lucide="award" class="dashboard-icon"></i>Certifications</h3>
+                        <div id="dashboardCertifications" class="dashboard-content">Loading certifications...</div>
+                    </div>
+                    
+                    <div class="dashboard-section">
+                        <h3 class="dashboard-section-title"><i data-lucide="book-open-text" class="dashboard-icon"></i>Materials</h3>
+                        <div id="dashboardMaterials" class="dashboard-content">Loading materials...</div>
+                    </div>
+                    
+                    <div class="dashboard-section">
+                        <h3 class="dashboard-section-title"><i data-lucide="monitor-play" class="dashboard-icon"></i>Recordings</h3>
+                        <div id="dashboardRecordings" class="dashboard-content">Loading recordings...</div>
+                    </div>
+                    
+                    <div class="dashboard-section">
+                        <h3 class="dashboard-section-title"><i data-lucide="inbox" class="dashboard-icon"></i>Submissions</h3>
+                        <div id="dashboardSubmissions" class="dashboard-content">Loading submissions...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Session Details View (Dynamic) -->
+            <section id="sessionsView" class="view hidden">
+                <h2 class="section-title">Upcoming Session Details</h2>
+                <div id="session-list" class="session-list">
+                    <!-- Session data will be dynamically rendered here -->
+                    <p class="loading-text">Loading sessions...</p>
+                </div>
+            </section>
+
+            <!-- 3. Study Material View (Dynamic + AI) -->
+            <section id="materialView" class="view hidden">
+                <h2 class="section-title">Study Material Library</h2>
+                <div id="material-list" class="material-grid">
+                     <!-- Material data will be dynamically rendered here -->
+                     <p class="loading-text material-loading">Loading materials...</p>
+                </div>
+                
+                <!-- AI Study Tools Section -->
+                <div class="ai-tools-card">
+                    <h3 class="ai-tools-title"><i data-lucide="brain-circuit" class="ai-tools-icon"></i>AI Study Tools</h3>
+                    <label for="studyInput" class="study-input-label">Paste Your Notes or Text:</label>
+                    <textarea id="studyInput" class="study-textarea" placeholder="Paste a large block of text from your lecture notes here..."></textarea>
+                    
+                    <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                        <button id="summarizeBtn" style="background-color: var(--accent); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 0.75rem; cursor: pointer;">✨ Summarize & Key Points</button>
+                        <button id="ttsBtn" disabled style="background-color: #8b5cf6; color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 0.75rem; cursor: pointer; opacity: 0.5;">✨ Read Summary Aloud</button>
+                    </div>
+
+                    <label for="summaryOutput" class="study-input-label">AI Summary:</label>
+                    <div id="summaryOutput" style="min-height: 100px; background-color: #f9fafb; padding: 1rem; border-radius: 0.75rem; color: #374151; white-space: pre-wrap; border: 1px solid #e5e7eb;">
+                        The summary of your notes will appear here after you click the 'Summarize' button.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. Session Recordings View -->
+            <section id="recordingsView" class="view hidden">
+                <h2 class="section-title">Session Recordings</h2>
+                <div id="recording-list" class="session-list">
+                    <p class="loading-text">Loading recordings...</p>
+                </div>
+            </section>
+
+            <!-- 5. Attendance View -->
+            <section id="attendanceView" class="view hidden">
+                <h2 class="section-title">Attendance Record</h2>
+                <div class="ai-tools-card">
+                    <p class="loading-text">Loading attendance records...</p>
+                </div>
+            </section>
+
+            <!-- 6. Assessments View -->
+            <section id="assessmentsView" class="view hidden">
+                <h2 class="section-title">Your Assessment Results</h2>
+                <div id="assessment-list" class="session-list">
+                    <p class="loading-text">Loading assessments...</p>
+                </div>
+            </section>
+
+            <!-- 7. Certification View -->
+            <section id="certificationView" class="view hidden">
+                <h2 class="section-title">Your Certifications</h2>
+                <div id="certification-list" class="material-grid">
+                    <p class="loading-text">Loading certifications...</p>
+                </div>
+            </section>
+
+            <!-- 8. Code Runner View -->
+            <section id="codeRunnerView" class="view hidden">
+                <h2 class="section-title">Run My Code Sandbox</h2>
+                <div class="ai-tools-card">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; font-weight: 500; margin-bottom: 0.5rem;">Language:</label>
+                        <select id="languageSelect" style="padding: 0.5rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                        </select>
+                    </div>
+                    <label for="editor" class="study-input-label">Write Code Here:</label>
+                    <textarea id="editor" class="study-textarea" style="height: 300px; font-family: 'Consolas', 'Monaco', monospace;" placeholder="console.log('Hello, World!');">console.log('Hello, World from Rural-IT-Hub!');
+// You can write any JavaScript code here to test it.
+
+function calculateBMI(weightKg, heightM) {
+  return weightKg / (heightM * heightM);
+}
+
+let bmi = calculateBMI(70, 1.75);
+console.log('Your BMI is:', bmi.toFixed(2));</textarea>
+
+                    <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                        <button id="runCodeBtn" class="btn-primary" style="background-color: var(--secondary); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 0.75rem; cursor: pointer;">▶ Run Code</button>
+                    </div>
+
+                    <label for="output" class="study-input-label">Output Console:</label>
+                    <pre id="output" style="min-height: 100px; background-color: #1f2937; color: #d1d5db; padding: 1rem; border-radius: 0.5rem; font-family: 'Consolas', 'Monaco', monospace; overflow-y: auto; white-space: pre-wrap;">Click 'Run Code' to see the output...</pre>
+                </div>
+            </section>
+
+            <section id="microlearningView" class="view hidden">
+                <h2 class="section-title">Micro Learning</h2>
+                
+                <div class="ai-tools-card">
+                    <h3 class="ai-tools-title"><i data-lucide="globe" class="ai-tools-icon"></i>Access Learning Resources</h3>
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                        <select id="urlSelect" style="flex: 1; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.75rem;">
+                            <option value="">Select a learning resource...</option>
+                            <option value="https://www.ruralithub.net/Learn/Micro-Learning/index.html">Rural-IT-Hub Micro-Learning</option>
+                            <option value="https://colab.research.google.com/">Google Colab</option>
+                            <option value="https://www.tutorialspoint.com/whiteboard.htm">Whiteboard</option>
+                        </select>
+                        <button id="loadUrlBtn" style="background-color: var(--primary); color: white; padding: 0.75rem 1.5rem; border: none; border-radius: 0.75rem; cursor: pointer;">Load Resource</button>
+                    </div>
+                </div>
+
+                <div id="urlDisplaySection" class="ai-tools-card" style="display: none;">
+                    <h3 class="ai-tools-title"><i data-lucide="monitor" class="ai-tools-icon"></i>Learning Content</h3>
+                    <div style="background-color: #f9fafb; padding: 1rem; border-radius: 0.75rem; border: 1px solid #e5e7eb;">
+                        <iframe id="webFrame" style="width: 100%; height: 400px; border: none; border-radius: 0.5rem;" src="" title="Learning Content"></iframe>
+                    </div>
+                    <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span id="currentUrl" style="font-size: 0.875rem; color: #6b7280;"></span>
+                        <button id="openInNewTab" style="color: var(--primary); background: none; border: none; cursor: pointer; font-weight: 600;">🔗 Open in New Tab</button>
+                    </div>
+                </div>
+
+                <div id="microlearning-list" class="session-list">
+                    <!-- Content will be loaded here -->
+                </div>
+            </section>
+
+            <!-- 10. Admin Panel View -->
+            <section id="adminView" class="view hidden">
+                <h2 style="font-size: 1.875rem; font-weight: 700; color: #dc2626; margin-bottom: 1.5rem; display: flex; align-items: center;"><i data-lucide="shield" style="width: 1.75rem; height: 1.75rem; margin-right: 0.5rem;"></i>Admin Panel: Content Management</h2>
+                <p style="font-size: 1.125rem; color: #4b5563; margin-bottom: 1.5rem;">Manage dashboard content. Changes reflect immediately.</p>
+
+                <div class="ai-tools-card">
+                    <!-- Admin Tabs -->
+                    <div style="display: flex; border-bottom: 1px solid #e5e7eb; margin-bottom: 1.5rem; overflow-x: auto;">
+                        <button class="admin-tab" data-target="manageSessions" style="padding: 0.75rem; font-size: 0.875rem; font-weight: 500; color: var(--primary); border-bottom: 2px solid var(--primary); margin-right: 1rem; background: none; border: none; cursor: pointer;">Sessions</button>
+                        <button class="admin-tab" data-target="manageMaterials" style="padding: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; margin-right: 1rem; background: none; border: none; cursor: pointer;">Materials</button>
+                        <button class="admin-tab" data-target="manageRecordings" style="padding: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; margin-right: 1rem; background: none; border: none; cursor: pointer;">Recordings</button>
+                        <button class="admin-tab" data-target="manageAssessments" style="padding: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; margin-right: 1rem; background: none; border: none; cursor: pointer;">Assessments</button>
+                        <button class="admin-tab" data-target="manageAttendance" style="padding: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; margin-right: 1rem; background: none; border: none; cursor: pointer;">Attendance</button>
+                        <button class="admin-tab" data-target="manageCertifications" style="padding: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #6b7280; border-bottom: 2px solid transparent; background: none; border: none; cursor: pointer;">Certifications</button>
+                    </div>
+                    
+                    <!-- Admin Tab Content -->
+                    <div id="adminContent">
+                        
+                        <!-- Manage Sessions -->
+                        <div id="manageSessions" class="admin-tab-content">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary);">Add New Session</h3>
+                            <form id="addSessionForm" style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                                <input type="text" id="sessionTitle" placeholder="Session Title" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="sessionInstructor" placeholder="Instructor Name" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="date" id="sessionDate" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="time" id="sessionTime" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="sessionDescription" placeholder="Description" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <input type="text" id="sessionDuration" placeholder="Duration (e.g., 2 hours)" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="url" id="sessionZoomLink" placeholder="Zoom Link" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="sessionMeetingId" placeholder="Meeting ID" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="sessionPasscode" placeholder="Passcode" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <select id="sessionStatus" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="Scheduled">Scheduled</option>
+                                    <option value="Live">Live</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                                <button type="submit" style="background-color: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600;">Add Session</button>
+                            </form>
+
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #374151; border-top: 1px solid #e5e7eb; padding-top: 1rem;">Current Sessions</h3>
+                            <div id="adminSessionList" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <p style="color: #6b7280;">No sessions added yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Manage Materials -->
+                        <div id="manageMaterials" class="admin-tab-content" style="display: none;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary);">Add New Material</h3>
+                            <form id="addMaterialForm" style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                                <input type="text" id="materialName" placeholder="Material Name" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="materialCourse" placeholder="Course" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <select id="materialType" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="">Select Type</option>
+                                    <option value="PDF">PDF</option>
+                                    <option value="Code">Code</option>
+                                    <option value="Link">Link</option>
+                                    <option value="Video">Video</option>
+                                    <option value="Document">Document</option>
+                                </select>
+                                <input type="url" id="materialFileUrl" placeholder="File URL" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="materialDescription" placeholder="Description" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <input type="text" id="materialFileSize" placeholder="File Size (e.g., 2.5 MB)" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="materialTags" placeholder="Tags (comma separated)" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <select id="materialDifficultyLevel" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="Beginner">Beginner</option>
+                                    <option value="Intermediate">Intermediate</option>
+                                    <option value="Advanced">Advanced</option>
+                                </select>
+                                <button type="submit" style="background-color: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600;">Add Material</button>
+                            </form>
+
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #374151; border-top: 1px solid #e5e7eb; padding-top: 1rem;">Current Materials</h3>
+                            <div id="adminMaterialList" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <p style="color: #6b7280;">No materials added yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Manage Recordings -->
+                        <div id="manageRecordings" class="admin-tab-content" style="display: none;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary);">Add New Recording</h3>
+                            <form id="addRecordingForm" style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                                <input type="text" id="recordingTitle" placeholder="Recording Title" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="recordingCourse" placeholder="Course" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="date" id="recordingDate" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="recordingDuration" placeholder="Duration (e.g., 1 hour 30 minutes)" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="url" id="recordingVideoUrl" placeholder="Video URL" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="recordingDescription" placeholder="Description" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <input type="url" id="recordingThumbnailUrl" placeholder="Thumbnail URL" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="recordingTopicsCovered" placeholder="Topics Covered" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <select id="recordingQuality" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="720p">720p</option>
+                                    <option value="1080p" selected>1080p</option>
+                                    <option value="4K">4K</option>
+                                </select>
+                                <input type="number" id="recordingViews" placeholder="Views" min="0" value="0" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <button type="submit" style="background-color: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600;">Add Recording</button>
+                            </form>
+
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #374151; border-top: 1px solid #e5e7eb; padding-top: 1rem;">Current Recordings</h3>
+                            <div id="adminRecordingList" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <p style="color: #6b7280;">No recordings added yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Manage Assessments -->
+                        <div id="manageAssessments" class="admin-tab-content" style="display: none;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary);">Add New Assessment</h3>
+                            <form id="addAssessmentForm" style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                                <input type="text" id="assessmentName" placeholder="Assessment Name" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="assessmentCourse" placeholder="Course" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <select id="assessmentType" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="">Select Type</option>
+                                    <option value="Quiz">Quiz</option>
+                                    <option value="Assignment" selected>Assignment</option>
+                                    <option value="Project">Project</option>
+                                    <option value="Exam">Exam</option>
+                                </select>
+                                <input type="date" id="assessmentDueDate" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="url" id="assessmentGithubUrl" placeholder="GitHub URL" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="url" id="assessmentDocumentUrl" placeholder="Document URL" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="assessmentInstructions" placeholder="Instructions" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <input type="number" id="assessmentTotalMarks" placeholder="Total Marks" min="1" value="100" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="number" id="assessmentPassingMarks" placeholder="Passing Marks" min="1" value="60" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="assessmentRubric" placeholder="Rubric" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <input type="text" id="assessmentEstimatedTime" placeholder="Estimated Time (e.g., 2 hours)" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <select id="assessmentDifficultyLevel" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="Easy">Easy</option>
+                                    <option value="Medium" selected>Medium</option>
+                                    <option value="Hard">Hard</option>
+                                </select>
+                                <button type="submit" style="background-color: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600;">Add Assessment</button>
+                            </form>
+
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #374151; border-top: 1px solid #e5e7eb; padding-top: 1rem;">Current Assessments</h3>
+                            <div id="adminAssessmentList" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <p style="color: #6b7280;">No assessments added yet.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Manage Attendance -->
+                        <div id="manageAttendance" class="admin-tab-content" style="display: none;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary);">Mark Attendance</h3>
+                            <form id="addAttendanceForm" style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                                <input type="text" id="attendanceStudentName" placeholder="Student Name" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="attendanceCourse" placeholder="Course" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="attendanceSessionName" placeholder="Session Name" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="date" id="attendanceDate" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <select id="attendanceStatus" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="">Select Status</option>
+                                    <option value="Present">Present</option>
+                                    <option value="Absent">Absent</option>
+                                    <option value="Late">Late</option>
+                                    <option value="Excused">Excused</option>
+                                </select>
+                                <input type="email" id="attendanceStudentEmail" placeholder="Student Email" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="time" id="attendanceJoinTime" placeholder="Join Time" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="time" id="attendanceLeaveTime" placeholder="Leave Time" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="number" id="attendanceParticipationScore" placeholder="Participation Score" min="0" max="100" value="0" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="attendanceNotes" placeholder="Notes" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <button type="submit" style="background-color: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600;">Mark Attendance</button>
+                            </form>
+
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #374151; border-top: 1px solid #e5e7eb; padding-top: 1rem;">Attendance Records</h3>
+                            <div id="adminAttendanceList" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <p style="color: #6b7280;">No attendance records added yet.</p>
+                            </div>
+                        </div>
+
+                        <!-- Manage Certifications -->
+                        <div id="manageCertifications" class="admin-tab-content" style="display: none;">
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: var(--primary);">Add New Certificate</h3>
+                            <form id="addCertificationForm" style="display: grid; grid-template-columns: 1fr; gap: 1rem; margin-bottom: 2rem;">
+                                <input type="text" id="certName" placeholder="Certificate Name" required style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="text" id="certCourse" placeholder="Course" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <select id="certStatus" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                    <option value="In Progress" selected>In Progress</option>
+                                    <option value="Awarded">Awarded</option>
+                                    <option value="Expired">Expired</option>
+                                </select>
+                                <input type="number" id="certProgress" placeholder="Progress (%)" min="0" max="100" value="0" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <textarea id="certRequirements" placeholder="Requirements" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem; min-height: 80px;"></textarea>
+                                <input type="url" id="certCertificateUrl" placeholder="Certificate URL" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="date" id="certIssuedDate" placeholder="Issued Date" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="date" id="certExpiryDate" placeholder="Expiry Date" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <input type="url" id="certBadgeUrl" placeholder="Badge URL" style="padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 0.5rem;">
+                                <button type="submit" style="background-color: var(--primary); color: white; padding: 0.75rem; border: none; border-radius: 0.75rem; cursor: pointer; font-weight: 600;">Add Certificate</button>
+                            </form>
+
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #374151; border-top: 1px solid #e5e7eb; padding-top: 1rem;">Current Certifications</h3>
+                            <div id="adminCertificationList" style="display: flex; flex-direction: column; gap: 1rem;">
+                                <p style="color: #6b7280;">No certifications added yet.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check user authentication and role
+            const userEmail = localStorage.getItem('userEmail');
+            const userRole = localStorage.getItem('userRole');
+            const hasAdminAccess = localStorage.getItem('hasAdminAccess') === 'true';
+            
+            // Redirect to sign-in if not authenticated
+            if (!userEmail || !userRole) {
+                window.location.href = 'sign_in.html';
+                return;
+            }
+            
+            // Show/hide admin panel based on role
+            if (hasAdminAccess && (userRole === 'Admin' || userRole === 'Instructor')) {
+                document.getElementById('adminNav').classList.remove('hidden');
+            } else {
+                document.getElementById('adminNav').classList.add('hidden');
+            }
+            
+            // Show dashboard by default
+            document.getElementById('dashboardView').classList.remove('hidden');
+            
+            // Navigation handling
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const viewId = this.getAttribute('data-view');
+                    if (viewId) {
+                        // Hide all views
+                        document.querySelectorAll('.view').forEach(view => view.classList.add('hidden'));
+                        // Show selected view
+                        document.getElementById(viewId).classList.remove('hidden');
+                        
+                        // Update nav active state
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('bg-indigo-700', 'font-semibold');
+                        });
+                        this.querySelector('.nav-link').classList.add('bg-indigo-700', 'font-semibold');
+                    }
+                });
+            });
+            
+            // Mobile menu toggle
+            document.getElementById('menuToggle').addEventListener('click', function() {
+                const menu = document.getElementById('menuList');
+                menu.classList.toggle('show');
+            });
+            
+            // Home page navigation
+            document.getElementById('homePageNav').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.location.href = 'index.html';
+            });
+            
+            // Initialize dashboard data
+            initializeDashboard();
+            
+            // Load sessions data when sessions view is accessed
+            document.querySelector('[data-view="sessionsView"]').addEventListener('click', function() {
+                loadSessionsData();
+            });
+            
+            // Load materials data when materials view is accessed
+            document.querySelector('[data-view="materialView"]').addEventListener('click', function() {
+                loadMaterialsData();
+            });
+            
+            // Load recordings data when recordings view is accessed
+            document.querySelector('[data-view="recordingsView"]').addEventListener('click', function() {
+                loadRecordingsData();
+            });
+            
+            // Load assessments data when assessments view is accessed
+            document.querySelector('[data-view="assessmentsView"]').addEventListener('click', function() {
+                loadAssessmentsData();
+            });
+            
+            // Load attendance data when attendance view is accessed
+            document.querySelector('[data-view="attendanceView"]').addEventListener('click', function() {
+                loadAttendanceData();
+            });
+            
+            // Load certifications data when certifications view is accessed
+            document.querySelector('[data-view="certificationView"]').addEventListener('click', function() {
+                loadCertificationsData();
+            });
+            
+            // Initialize Lucide icons
+            lucide.createIcons();
+            
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                // Clear user data from localStorage
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('userRole');
+                localStorage.removeItem('hasAdminAccess');
+                
+                // Redirect to index.html
+                window.location.href = 'index.html';
+            });
+        });
+        
+        function initializeDashboard() {
+            // Load dashboard data from database
+            loadDashboardData();
+        }
+        
+        function loadDashboardData() {
+            const apiUrl = window.location.hostname === 'localhost' 
+                ? 'http://localhost:5000' 
+                : 'https://UmaBoddeti123.pythonanywhere.com';
+            
+            fetch(`${apiUrl}/dashboard-data`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error loading dashboard data:', data.error);
+                        return;
+                    }
+                    
+                    // Update dashboard sections with real data
+                    updateDashboardSections(data);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+        }
+        
+        function updateDashboardSections(data) {
+            // Update sessions
+            const sessionsContainer = document.getElementById('dashboardSessions');
+            if (data.sessions && data.sessions.length > 0) {
+                sessionsContainer.innerHTML = data.sessions.map(session => `
+                    <div class="dashboard-item">
+                        <div class="dashboard-item-title">${session.title}</div>
+                        <div class="dashboard-item-meta">${new Date(session.date).toLocaleDateString()} at ${session.time}</div>
+                    </div>
+                `).join('');
+            } else {
+                sessionsContainer.innerHTML = 'No sessions added yet';
+            }
+            
+            // Update materials
+            const materialsContainer = document.getElementById('dashboardMaterials');
+            if (data.materials && data.materials.length > 0) {
+                materialsContainer.innerHTML = data.materials.map(material => `
+                    <div class="dashboard-item">
+                        <div class="dashboard-item-title">${material.name}</div>
+                        <div class="dashboard-item-meta">${material.type} - ${material.course}</div>
+                    </div>
+                `).join('');
+            } else {
+                materialsContainer.innerHTML = 'No materials added yet';
+            }
+            
+            // Update recordings
+            const recordingsContainer = document.getElementById('dashboardRecordings');
+            if (data.recordings && data.recordings.length > 0) {
+                recordingsContainer.innerHTML = data.recordings.map(recording => `
+                    <div class="dashboard-item">
+                        <div class="dashboard-item-title">${recording.title}</div>
+                        <div class="dashboard-item-meta">${new Date(recording.date).toLocaleDateString()} - ${recording.duration}</div>
+                    </div>
+                `).join('');
+            } else {
+                recordingsContainer.innerHTML = 'No recordings added yet';
+            }
+            
+            // Update assessments
+            const assessmentsContainer = document.getElementById('dashboardAssessments');
+            if (data.assessments && data.assessments.length > 0) {
+                assessmentsContainer.innerHTML = data.assessments.map(assessment => `
+                    <div class="dashboard-item">
+                        <div class="dashboard-item-title">${assessment.name}</div>
+                        <div class="dashboard-item-meta">Due: ${new Date(assessment.due_date).toLocaleDateString()}</div>
+                    </div>
+                `).join('');
+            } else {
+                assessmentsContainer.innerHTML = 'No assessments added yet';
+            }
+            
+            // Update attendance
+            const attendanceContainer = document.getElementById('dashboardAttendance');
+            if (data.attendance && data.attendance.length > 0) {
+                attendanceContainer.innerHTML = data.attendance.map(record => `
+                    <div class="dashboard-item">
+                        <div class="dashboard-item-title">${record.student_name} - ${record.session_name}</div>
+                        <div class="dashboard-item-meta">${new Date(record.date).toLocaleDateString()} - ${record.status}</div>
+                    </div>
+                `).join('');
+            } else {
+                attendanceContainer.innerHTML = 'No attendance records added yet';
+            }
+            
+            // Update certifications
+            const certificationsContainer = document.getElementById('dashboardCertifications');
+            if (data.certifications && data.certifications.length > 0) {
+                certificationsContainer.innerHTML = data.certifications.map(cert => `
+                    <div class="dashboard-item">
+                        <div class="dashboard-item-title">${cert.name}</div>
+                        <div class="dashboard-item-meta">${cert.status} - ${cert.progress}% complete</div>
+                    </div>
+                `).join('');
+            } else {
+                certificationsContainer.innerHTML = 'No certifications added yet';
+            }
+            
+            // Update submissions (placeholder)
+            document.getElementById('dashboardSubmissions').innerHTML = 'No submissions added yet';
+        }
+        
+        function loadSessionsData() {
+            fetch('http://localhost:5000/sessions')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error loading sessions:', data.error);
+                        return;
+                    }
+                    
+                    const sessionList = document.getElementById('session-list');
+                    if (data.sessions && data.sessions.length > 0) {
+                        sessionList.innerHTML = data.sessions.map(session => `
+                            <div style="background-color: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #f3f4f6; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 style="font-size: 1.25rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">${session.title}</h3>
+                                        <p style="color: #6b7280; margin: 0;">Instructor: ${session.instructor}</p>
+                                    </div>
+                                    <span style="background-color: ${session.status === 'Live' ? '#10b981' : session.status === 'Scheduled' ? '#3b82f6' : '#6b7280'}; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500;">${session.status}</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                    <div>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">📅 Date</p>
+                                        <p style="font-weight: 500; color: #1f2937; margin: 0;">${new Date(session.date).toLocaleDateString()}</p>
+                                    </div>
+                                    <div>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">⏰ Time</p>
+                                        <p style="font-weight: 500; color: #1f2937; margin: 0;">${session.time}</p>
+                                    </div>
+                                    <div>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">⏱️ Duration</p>
+                                        <p style="font-weight: 500; color: #1f2937; margin: 0;">${session.duration}</p>
+                                    </div>
+                                </div>
+                                ${session.description ? `<p style="color: #4b5563; margin-bottom: 1rem;">${session.description}</p>` : ''}
+                                ${session.zoom_link ? `
+                                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                        <a href="${session.zoom_link}" target="_blank" style="background-color: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">🔗 Join Session</a>
+                                        ${session.meeting_id ? `<span style="color: #6b7280; font-size: 0.875rem;">Meeting ID: ${session.meeting_id}</span>` : ''}
+                                        ${session.passcode ? `<span style="color: #6b7280; font-size: 0.875rem;">Passcode: ${session.passcode}</span>` : ''}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `).join('');
+                    } else {
+                        sessionList.innerHTML = '<p class="loading-text">No sessions scheduled yet.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('session-list').innerHTML = '<p class="loading-text">Error loading sessions.</p>';
+                });
+        }
+        
+        function loadMaterialsData() {
+            fetch('http://localhost:5000/materials')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error loading materials:', data.error);
+                        return;
+                    }
+                    
+                    const materialList = document.getElementById('material-list');
+                    if (data.materials && data.materials.length > 0) {
+                        materialList.innerHTML = data.materials.map(material => `
+                            <div style="background-color: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #f3f4f6; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 style="font-size: 1.25rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">${material.name}</h3>
+                                        <p style="color: #6b7280; margin: 0;">Course: ${material.course || 'General'}</p>
+                                    </div>
+                                    <span style="background-color: ${material.type === 'PDF' ? '#dc2626' : material.type === 'Video' ? '#7c3aed' : material.type === 'Code' ? '#059669' : '#3b82f6'}; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500;">${material.type}</span>
+                                </div>
+                                ${material.description ? `<p style="color: #4b5563; margin-bottom: 1rem;">${material.description}</p>` : ''}
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                    ${material.difficulty_level ? `
+                                        <div>
+                                            <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">📊 Level</p>
+                                            <p style="font-weight: 500; color: #1f2937; margin: 0;">${material.difficulty_level}</p>
+                                        </div>
+                                    ` : ''}
+                                    ${material.file_size ? `
+                                        <div>
+                                            <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">📁 Size</p>
+                                            <p style="font-weight: 500; color: #1f2937; margin: 0;">${material.file_size}</p>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                ${material.tags ? `<p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem;">🏷️ Tags: ${material.tags}</p>` : ''}
+                                <a href="${material.file_url}" target="_blank" style="background-color: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">📖 Access Material</a>
+                            </div>
+                        `).join('');
+                    } else {
+                        materialList.innerHTML = '<p class="loading-text">No materials available yet.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('material-list').innerHTML = '<p class="loading-text">Error loading materials.</p>';
+                });
+        }
+        
+        function loadRecordingsData() {
+            fetch('http://localhost:5000/recordings')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error loading recordings:', data.error);
+                        return;
+                    }
+                    
+                    const recordingList = document.getElementById('recording-list');
+                    if (data.recordings && data.recordings.length > 0) {
+                        recordingList.innerHTML = data.recordings.map(recording => `
+                            <div style="background-color: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #f3f4f6; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 style="font-size: 1.25rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">${recording.title}</h3>
+                                        <p style="color: #6b7280; margin: 0;">Course: ${recording.course || 'General'}</p>
+                                    </div>
+                                    <span style="background-color: #7c3aed; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500;">${recording.quality}</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                    <div>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">📅 Date</p>
+                                        <p style="font-weight: 500; color: #1f2937; margin: 0;">${new Date(recording.recording_date).toLocaleDateString()}</p>
+                                    </div>
+                                    ${recording.duration ? `
+                                        <div>
+                                            <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">⏱️ Duration</p>
+                                            <p style="font-weight: 500; color: #1f2937; margin: 0;">${recording.duration}</p>
+                                        </div>
+                                    ` : ''}
+                                    <div>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">👁️ Views</p>
+                                        <p style="font-weight: 500; color: #1f2937; margin: 0;">${recording.views}</p>
+                                    </div>
+                                </div>
+                                ${recording.description ? `<p style="color: #4b5563; margin-bottom: 1rem;">${recording.description}</p>` : ''}
+                                ${recording.topics_covered ? `<p style="color: #6b7280; font-size: 0.875rem; margin-bottom: 1rem;">📚 Topics: ${recording.topics_covered}</p>` : ''}
+                                <a href="${recording.video_url}" target="_blank" style="background-color: #7c3aed; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">▶️ Watch Recording</a>
+                            </div>
+                        `).join('');
+                    } else {
+                        recordingList.innerHTML = '<p class="loading-text">No recordings available yet.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('recording-list').innerHTML = '<p class="loading-text">Error loading recordings.</p>';
+                });
+        }
+        
+        function loadAssessmentsData() {
+            fetch('http://localhost:5000/assessments')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error loading assessments:', data.error);
+                        return;
+                    }
+                    
+                    const assessmentList = document.getElementById('assessment-list');
+                    if (data.assessments && data.assessments.length > 0) {
+                        assessmentList.innerHTML = data.assessments.map(assessment => `
+                            <div style="background-color: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #f3f4f6; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 style="font-size: 1.25rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">${assessment.name}</h3>
+                                        <p style="color: #6b7280; margin: 0;">Course: ${assessment.course || 'General'}</p>
+                                    </div>
+                                    <span style="background-color: ${assessment.type === 'Quiz' ? '#f59e0b' : assessment.type === 'Assignment' ? '#3b82f6' : assessment.type === 'Project' ? '#10b981' : '#dc2626'}; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500;">${assessment.type}</span>
+                                </div>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                    ${assessment.due_date ? `
+                                        <div>
+                                            <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">📅 Due Date</p>
+                                            <p style="font-weight: 500; color: #1f2937; margin: 0;">${new Date(assessment.due_date).toLocaleDateString()}</p>
+                                        </div>
+                                    ` : ''}
+                                    <div>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">📊 Total Marks</p>
+                                        <p style="font-weight: 500; color: #1f2937; margin: 0;">${assessment.total_marks}</p>
+                                    </div>
+                                    <div>
+                                        <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">✅ Passing</p>
+                                        <p style="font-weight: 500; color: #1f2937; margin: 0;">${assessment.passing_marks}</p>
+                                    </div>
+                                    ${assessment.estimated_time ? `
+                                        <div>
+                                            <p style="font-size: 0.875rem; color: #6b7280; margin: 0;">⏱️ Time</p>
+                                            <p style="font-weight: 500; color: #1f2937; margin: 0;">${assessment.estimated_time}</p>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                ${assessment.instructions ? `<p style="color: #4b5563; margin-bottom: 1rem;">${assessment.instructions}</p>` : ''}
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    ${assessment.document_url ? `<a href="${assessment.document_url}" target="_blank" style="background-color: #3b82f6; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">📄 View Document</a>` : ''}
+                                    ${assessment.github_url ? `<a href="${assessment.github_url}" target="_blank" style="background-color: #1f2937; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">💻 GitHub</a>` : ''}
+                                </div>
+                            </div>
+                        `).join('');
+                    } else {
+                        assessmentList.innerHTML = '<p class="loading-text">No assessments available yet.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('assessment-list').innerHTML = '<p class="loading-text">Error loading assessments.</p>';
+                });
+        }
+        
+        function loadAttendanceData() {
+            fetch('http://localhost:5000/attendance')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error loading attendance:', data.error);
+                        return;
+                    }
+                    
+                    const attendanceContainer = document.querySelector('#attendanceView .ai-tools-card');
+                    if (data.attendance && data.attendance.length > 0) {
+                        attendanceContainer.innerHTML = `
+                            <h3 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; color: #1f2937;">Your Attendance Records</h3>
+                            ${data.attendance.map(record => `
+                                <div style="background-color: #f9fafb; padding: 1rem; border-radius: 0.75rem; border: 1px solid #e5e7eb; margin-bottom: 1rem;">
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                        <h4 style="font-weight: 600; color: #1f2937; margin: 0;">${record.session_name || 'Session'}</h4>
+                                        <span style="background-color: ${record.status === 'Present' ? '#10b981' : record.status === 'Late' ? '#f59e0b' : record.status === 'Excused' ? '#6b7280' : '#dc2626'}; color: white; padding: 0.25rem 0.5rem; border-radius: 0.375rem; font-size: 0.75rem; font-weight: 500;">${record.status}</span>
+                                    </div>
+                                    <p style="color: #6b7280; font-size: 0.875rem; margin: 0;">📅 ${new Date(record.attendance_date).toLocaleDateString()} | 📚 ${record.course || 'General'}</p>
+                                    ${record.participation_score > 0 ? `<p style="color: #6b7280; font-size: 0.875rem; margin: 0.25rem 0 0 0;">🎯 Participation: ${record.participation_score}/100</p>` : ''}
+                                    ${record.notes ? `<p style="color: #4b5563; font-size: 0.875rem; margin: 0.5rem 0 0 0; font-style: italic;">${record.notes}</p>` : ''}
+                                </div>
+                            `).join('')}
+                        `;
+                    } else {
+                        attendanceContainer.innerHTML = '<p class="loading-text">No attendance records found.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.querySelector('#attendanceView .ai-tools-card').innerHTML = '<p class="loading-text">Error loading attendance records.</p>';
+                });
+        }
+        
+        function loadCertificationsData() {
+            fetch('http://localhost:5000/certifications')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error('Error loading certifications:', data.error);
+                        return;
+                    }
+                    
+                    const certificationList = document.getElementById('certification-list');
+                    if (data.certifications && data.certifications.length > 0) {
+                        certificationList.innerHTML = data.certifications.map(cert => `
+                            <div style="background-color: white; padding: 1.5rem; border-radius: 1rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); border: 1px solid #f3f4f6; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 1rem;">
+                                    <div>
+                                        <h3 style="font-size: 1.25rem; font-weight: 600; color: #1f2937; margin: 0 0 0.5rem 0;">${cert.name}</h3>
+                                        <p style="color: #6b7280; margin: 0;">Course: ${cert.course || 'General'}</p>
+                                    </div>
+                                    <span style="background-color: ${cert.status === 'Awarded' ? '#10b981' : cert.status === 'In Progress' ? '#3b82f6' : '#6b7280'}; color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 500;">${cert.status}</span>
+                                </div>
+                                <div style="margin-bottom: 1rem;">
+                                    <div style="background-color: #f3f4f6; border-radius: 0.5rem; height: 0.5rem; overflow: hidden;">
+                                        <div style="background-color: #3b82f6; height: 100%; width: ${cert.progress}%; transition: width 0.3s ease;"></div>
+                                    </div>
+                                    <p style="color: #6b7280; font-size: 0.875rem; margin: 0.5rem 0 0 0;">Progress: ${cert.progress}%</p>
+                                </div>
+                                ${cert.requirements ? `<p style="color: #4b5563; margin-bottom: 1rem; font-size: 0.875rem;">📋 Requirements: ${cert.requirements}</p>` : ''}
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    ${cert.certificate_url ? `<a href="${cert.certificate_url}" target="_blank" style="background-color: #10b981; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">🏆 View Certificate</a>` : ''}
+                                    ${cert.badge_url ? `<a href="${cert.badge_url}" target="_blank" style="background-color: #f59e0b; color: white; padding: 0.5rem 1rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem;">🎖️ View Badge</a>` : ''}
+                                </div>
+                                ${cert.issued_date ? `<p style="color: #6b7280; font-size: 0.75rem; margin: 1rem 0 0 0;">Issued: ${new Date(cert.issued_date).toLocaleDateString()}</p>` : ''}
+                            </div>
+                        `).join('');
+                    } else {
+                        certificationList.innerHTML = '<p class="loading-text">No certifications available yet.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('certification-list').innerHTML = '<p class="loading-text">Error loading certifications.</p>';
+                });
+        }
+        
+        // Admin functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Admin tab switching
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Reset all tabs
+                    document.querySelectorAll('.admin-tab').forEach(t => {
+                        t.style.color = '#6b7280';
+                        t.style.borderBottomColor = 'transparent';
+                    });
+                    
+                    // Activate clicked tab
+                    this.style.color = 'var(--primary)';
+                    this.style.borderBottomColor = 'var(--primary)';
+                    
+                    // Hide all content
+                    document.querySelectorAll('.admin-tab-content').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    
+                    // Show target content
+                    const targetId = this.getAttribute('data-target');
+                    document.getElementById(targetId).style.display = 'block';
+                });
+            });
+            
+            // Admin form handlers
+            document.getElementById('addSessionForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData();
+                formData.append('title', document.getElementById('sessionTitle').value);
+                formData.append('instructor', document.getElementById('sessionInstructor').value);
+                formData.append('date', document.getElementById('sessionDate').value);
+                formData.append('time', document.getElementById('sessionTime').value);
+                formData.append('description', document.getElementById('sessionDescription').value);
+                formData.append('duration', document.getElementById('sessionDuration').value);
+                formData.append('zoom_link', document.getElementById('sessionZoomLink').value);
+                formData.append('meeting_id', document.getElementById('sessionMeetingId').value);
+                formData.append('passcode', document.getElementById('sessionPasscode').value);
+                formData.append('status', document.getElementById('sessionStatus').value);
+                
+                fetch('http://localhost:5000/admin/sessions', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        alert('Session added successfully!');
+                        this.reset();
+                        loadDashboardData();
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error adding session');
+                });
+            });
+            
+            document.getElementById('addMaterialForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData();
+                formData.append('name', document.getElementById('materialName').value);
+                formData.append('course', document.getElementById('materialCourse').value);
+                formData.append('type', document.getElementById('materialType').value);
+                formData.append('file_url', document.getElementById('materialFileUrl').value);
+                formData.append('description', document.getElementById('materialDescription').value);
+                formData.append('file_size', document.getElementById('materialFileSize').value);
+                formData.append('tags', document.getElementById('materialTags').value);
+                formData.append('difficulty_level', document.getElementById('materialDifficultyLevel').value);
+                
+                fetch('http://localhost:5000/admin/materials', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        alert('Material added successfully!');
+                        this.reset();
+                        loadDashboardData();
+                        // Also refresh the materials view if it's currently active
+                        if (!document.getElementById('materialView').classList.contains('hidden')) {
+                            loadMaterialsData();
+                        }
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error adding material');
+                });
+            });
+            
+            document.getElementById('addRecordingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData();
+                formData.append('title', document.getElementById('recordingTitle').value);
+                formData.append('course', document.getElementById('recordingCourse').value);
+                formData.append('date', document.getElementById('recordingDate').value);
+                formData.append('duration', document.getElementById('recordingDuration').value);
+                formData.append('video_url', document.getElementById('recordingVideoUrl').value);
+                formData.append('description', document.getElementById('recordingDescription').value);
+                formData.append('thumbnail_url', document.getElementById('recordingThumbnailUrl').value);
+                formData.append('topics_covered', document.getElementById('recordingTopicsCovered').value);
+                formData.append('quality', document.getElementById('recordingQuality').value);
+                formData.append('views', document.getElementById('recordingViews').value);
+                
+                fetch('http://localhost:5000/admin/recordings', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        alert('Recording added successfully!');
+                        this.reset();
+                        loadDashboardData();
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error adding recording');
+                });
+            });
+            
+            document.getElementById('addAssessmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData();
+                formData.append('name', document.getElementById('assessmentName').value);
+                formData.append('course', document.getElementById('assessmentCourse').value);
+                formData.append('type', document.getElementById('assessmentType').value);
+                formData.append('due_date', document.getElementById('assessmentDueDate').value);
+                formData.append('github_url', document.getElementById('assessmentGithubUrl').value);
+                formData.append('document_url', document.getElementById('assessmentDocumentUrl').value);
+                formData.append('instructions', document.getElementById('assessmentInstructions').value);
+                formData.append('total_marks', document.getElementById('assessmentTotalMarks').value);
+                formData.append('passing_marks', document.getElementById('assessmentPassingMarks').value);
+                formData.append('rubric', document.getElementById('assessmentRubric').value);
+                formData.append('estimated_time', document.getElementById('assessmentEstimatedTime').value);
+                formData.append('difficulty_level', document.getElementById('assessmentDifficultyLevel').value);
+                
+                fetch('http://localhost:5000/admin/assessments', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        alert('Assessment added successfully!');
+                        this.reset();
+                        loadDashboardData();
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error adding assessment');
+                });
+            });
+            
+            document.getElementById('addAttendanceForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData();
+                formData.append('student_name', document.getElementById('attendanceStudentName').value);
+                formData.append('course', document.getElementById('attendanceCourse').value);
+                formData.append('session_name', document.getElementById('attendanceSessionName').value);
+                formData.append('date', document.getElementById('attendanceDate').value);
+                formData.append('status', document.getElementById('attendanceStatus').value);
+                formData.append('student_email', document.getElementById('attendanceStudentEmail').value);
+                formData.append('join_time', document.getElementById('attendanceJoinTime').value);
+                formData.append('leave_time', document.getElementById('attendanceLeaveTime').value);
+                formData.append('participation_score', document.getElementById('attendanceParticipationScore').value);
+                formData.append('notes', document.getElementById('attendanceNotes').value);
+                
+                fetch('http://localhost:5000/admin/attendance', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        alert('Attendance record added successfully!');
+                        this.reset();
+                        loadDashboardData();
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error adding attendance');
+                });
+            });
+            
+            document.getElementById('addCertificationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const formData = new FormData();
+                formData.append('name', document.getElementById('certName').value);
+                formData.append('course', document.getElementById('certCourse').value);
+                formData.append('status', document.getElementById('certStatus').value);
+                formData.append('progress', document.getElementById('certProgress').value);
+                formData.append('requirements', document.getElementById('certRequirements').value);
+                formData.append('certificate_url', document.getElementById('certCertificateUrl').value);
+                formData.append('issued_date', document.getElementById('certIssuedDate').value);
+                formData.append('expiry_date', document.getElementById('certExpiryDate').value);
+                formData.append('badge_url', document.getElementById('certBadgeUrl').value);
+                
+                fetch('http://localhost:5000/admin/certifications', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.message) {
+                        alert('Certification added successfully!');
+                        this.reset();
+                        loadDashboardData();
+                    } else {
+                        alert('Error: ' + (data.error || 'Unknown error'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Error adding certification');
+                });
+            });
+        });
+        
+        function updateDashboard() {
+            // Reload dashboard data from database
+            loadDashboardData();
+        }
+        
+        // Code Runner functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const runCodeBtn = document.getElementById('runCodeBtn');
+            const editor = document.getElementById('editor');
+            const output = document.getElementById('output');
+            const languageSelect = document.getElementById('languageSelect');
+            
+            if (runCodeBtn) {
+                runCodeBtn.addEventListener('click', function() {
+                    const code = editor.value;
+                    const language = languageSelect.value;
+                    
+                    if (code.trim() === '') {
+                        output.textContent = 'Please enter some code to run.';
+                        return;
+                    }
+                    
+                    output.textContent = '--- Output Start ---\n';
+                    
+                    if (language === 'javascript') {
+                        try {
+                            const customConsole = {
+                                log: (...args) => {
+                                    const message = args.map(arg => {
+                                        if (typeof arg === 'object' && arg !== null) {
+                                            try {
+                                                return JSON.stringify(arg, null, 2);
+                                            } catch (e) {
+                                                return String(arg);
+                                            }
+                                        }
+                                        return String(arg);
+                                    }).join(' ');
+                                    output.textContent += message + '\n';
+                                }
+                            };
+                            
+                            const originalConsole = window.console;
+                            window.console = customConsole;
+                            new Function(code)();
+                            window.console = originalConsole;
+                        } catch (e) {
+                            output.textContent += `\n[ERROR]: ${e.message}`;
+                        }
+                    } else if (language === 'python') {
+                        output.textContent += 'Python execution not available in browser. Use JavaScript instead.';
+                    }
+                    
+                    output.textContent += '\n--- Output End ---';
+                });
+            }
+            
+            // Micro Learning functionality
+            const loadUrlBtn = document.getElementById('loadUrlBtn');
+            const urlSelect = document.getElementById('urlSelect');
+            const webFrame = document.getElementById('webFrame');
+            const urlDisplaySection = document.getElementById('urlDisplaySection');
+            const currentUrl = document.getElementById('currentUrl');
+            const openInNewTab = document.getElementById('openInNewTab');
+            
+            if (loadUrlBtn) {
+                loadUrlBtn.addEventListener('click', function() {
+                    const url = urlSelect.value;
+                    if (!url) {
+                        alert('Please select a learning resource');
+                        return;
+                    }
+                    
+                    webFrame.src = url;
+                    currentUrl.textContent = url;
+                    urlDisplaySection.style.display = 'block';
+                });
+            }
+            
+            if (openInNewTab) {
+                openInNewTab.addEventListener('click', function() {
+                    const url = currentUrl.textContent;
+                    if (url) {
+                        window.open(url, '_blank');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bootcamp Enrollment</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        .box {
+            width: 520px;
+            margin: 40px auto;
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+        }
+        input, select, button, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        label { display:block; margin-top:12px; font-weight:600; }
+        .inline-group { display:flex; gap:10px; }
+        .inline-group > * { flex:1; }
+        .checkbox-group label { display:block; font-weight: normal; margin-top:6px; }
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .note { font-size:13px; color:#666; margin-top:8px; }
+        .success { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .error { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Enroll in Bootcamp</h2>
+    
+    <div id="message"></div>
+
+    <form id="bootcampForm">
+        <input type="hidden" id="bootcamp_name" name="bootcamp_name" value="">
+
+        <label>Personal Info</label>
+        <input type="text" name="full_name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <div class="inline-group">
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <input type="text" name="whatsapp" placeholder="WhatsApp Number" required>
+        </div>
+
+        <label>Country</label>
+        <select name="country" required>
+            <option value="" disabled selected>Select your country</option>
+            <option>United States</option>
+            <option>United Kingdom</option>
+            <option>India</option>
+            <option>Canada</option>
+            <option>Australia</option>
+            <option>Other</option>
+        </select>
+
+        <label>Timezone</label>
+        <select name="timezone" required>
+            <option value="" disabled selected>Select timezone</option>
+            <option>UTC−08:00 Pacific Time (US)</option>
+            <option>UTC−05:00 Eastern Time (US)</option>
+            <option>UTC+00:00 London</option>
+            <option>UTC+05:30 India Standard Time</option>
+            <option>UTC+08:00 Singapore / China</option>
+            <option>Other</option>
+        </select>
+
+        <label>Education Level</label>
+        <select name="education_level" required>
+            <option value="" disabled selected>Select education level</option>
+            <option>High School</option>
+            <option>Diploma</option>
+            <option>Undergraduate</option>
+            <option>Postgraduate</option>
+            <option>PhD</option>
+            <option>Other</option>
+        </select>
+
+        <label>Field of Study (Optional)</label>
+        <select name="field_of_study" required>
+            <option value="" disabled selected>Select field of study</option>
+            <option>Computer Science</option>
+            <option>Engineering</option>
+            <option>Science</option>
+            <option>Arts</option>
+            <option>Commerce</option>
+            <option>Non-IT background</option>
+            <option>Other</option>
+        </select>
+
+        <label>Graduation Status</label>
+        <select name="graduation_status" required>
+            <option value="" disabled selected>Select graduation status</option>
+            <option>Currently Studying</option>
+            <option>Completed</option>
+            <option>Dropped Out</option>
+        </select>
+
+        <label>Current Status</label>
+        <select name="current_status" required>
+            <option value="" disabled selected>Select</option>
+            <option>Student</option>
+            <option>Working Professional</option>
+            <option>Freelancer</option>
+            <option>Job Seeker</option>
+            <option>Entrepreneur</option>
+        </select>
+
+        <label>Prior Knowledge</label>
+        <select name="prior_knowledge" required>
+            <option value="" disabled selected>Select skill level</option>
+            <option>No prior experience</option>
+            <option>Basic knowledge</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+        </select>
+
+        <label>Learning Preferences</label>
+        <select name="preferred_learning_mode" required>
+            <option value="" disabled selected>Preferred learning mode</option>
+            <option>Live Instructor-led</option>
+            <option>Recorded Videos</option>
+            <option>Hybrid</option>
+        </select>
+
+        <label>Preferred Batch Time</label>
+        <select name="preferred_batch_time" required>
+            <option value="" disabled selected>Select preferred batch time</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+            <option>Weekend</option>
+        </select>
+
+        <label>Weekly Time Commitment</label>
+        <select name="weekly_time_commitment" required>
+            <option value="" disabled selected>Select</option>
+            <option>5–7 hours</option>
+            <option>8–10 hours</option>
+            <option>10+ hours</option>
+        </select>
+
+        <div class="note">By submitting, we'll contact you via the email you provided.</div>
+
+        <button type="submit">Submit Enrollment</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('bootcampForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    try {
+        const response = await fetch('http://localhost:5000/bootcamp-enroll', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        const messageDiv = document.getElementById('message');
+        
+        if (response.ok) {
+            const userEmail = data.email;
+            document.querySelector('.box').innerHTML = `
+                <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+                    <div style="font-size: 48px; margin-bottom: 20px;">🎉</div>
+                    <h3 style="color: #155724; font-size: 28px; margin-bottom: 15px; font-weight: bold;">Congratulations!</h3>
+                    <p style="color: #155724; font-size: 18px; margin-bottom: 20px; line-height: 1.6;">Your bootcamp enrollment has been successfully submitted!</p>
+                    <div style="background: rgba(21, 87, 36, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <p style="color: #155724; font-size: 16px; margin-bottom: 10px;">📧 We'll reach out to you at:</p>
+                        <p style="color: #0d4419; font-size: 20px; font-weight: bold; margin-bottom: 15px;">${userEmail}</p>
+                        <p style="color: #155724; font-size: 16px;">Stay tuned for exciting updates about your learning journey!</p>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <p style="color: #155724; font-size: 14px; font-style: italic;">🚀 Get ready to transform your career with cutting-edge skills!</p>
+                    </div>
+                    <button onclick="window.close()" style="background: #16a34a; color: white; border: none; padding: 12px 24px; border-radius: 6px; margin-top: 20px; cursor: pointer; font-size: 16px;">Close</button>
+                </div>
+            `;
+        } else {
+            messageDiv.innerHTML = '<div class="error">' + result.error + '</div>';
+        }
+    } catch (error) {
+        document.getElementById('message').innerHTML = '<div class="error">Error submitting form. Please try again.</div>';
+    }
+});
+
+// Get bootcamp name from URL parameter
+const urlParams = new URLSearchParams(window.location.search);
+const bootcamp = urlParams.get('bootcamp') || 'General';
+document.getElementById('bootcamp_name').value = bootcamp;
+document.querySelector('h2').textContent = `Enroll in ${bootcamp} Bootcamp`;
+</script>
+
+</body>
+</html>

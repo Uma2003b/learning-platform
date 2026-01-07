@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Registration</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        .box {
+            width: 520px;
+            margin: 40px auto;
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+        }
+        input, select, button, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        label { display:block; margin-top:12px; font-weight:600; }
+        .inline-group { display:flex; gap:10px; }
+        .inline-group > * { flex:1; }
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .note { font-size:13px; color:#666; margin-top:8px; }
+        .success { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .error { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Course Registration</h2>
+    
+    <div id="message"></div>
+
+    <form id="courseForm">
+        <input type="hidden" id="course" name="course" value="">
+        <input type="hidden" id="category" name="category" value="">
+
+        <label>Course</label>
+        <div id="courseDisplay" style="padding: 10px; background: #f8f9fa; border-radius: 6px; margin-top: 10px;"></div>
+
+        <label>Personal Info</label>
+        <input type="text" name="full_name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone Number" required>
+
+        <label>Education Level</label>
+        <select name="education_level" required>
+            <option value="" disabled selected>Select education level</option>
+            <option>High School</option>
+            <option>Diploma</option>
+            <option>Bachelors</option>
+            <option>Masters</option>
+            <option>PhD</option>
+            <option>Other</option>
+        </select>
+
+        <label>Experience Level</label>
+        <select name="experience_level" required>
+            <option value="" disabled selected>Select experience level</option>
+            <option>None</option>
+            <option>0-1 years</option>
+            <option>1-3 years</option>
+            <option>3-5 years</option>
+            <option>5+ years</option>
+        </select>
+
+        <label>Current Status</label>
+        <select name="current_status" required>
+            <option value="" disabled selected>Select current status</option>
+            <option>Student</option>
+            <option>Employed</option>
+            <option>Unemployed</option>
+            <option>Freelancer</option>
+        </select>
+
+        <label>Learning Goal / Notes</label>
+        <textarea name="learning_goal" placeholder="What do you hope to achieve from this course?" required></textarea>
+
+        <label>Country</label>
+        <select name="country" required>
+            <option value="" disabled selected>Select your country</option>
+            <option>India</option>
+            <option>USA</option>
+            <option>UK</option>
+            <option>Australia</option>
+            <option>Other</option>
+        </select>
+
+        <label>Timezone</label>
+        <select name="timezone" required>
+            <option value="" disabled selected>Select timezone</option>
+            <option>UTC</option>
+            <option>UTC+5:30 (IST)</option>
+            <option>UTC+1 (CET)</option>
+            <option>UTC-5 (EST)</option>
+        </select>
+
+        <label>Preferred Learning Mode</label>
+        <select name="preferred_learning_mode" required>
+            <option value="" disabled selected>Select learning mode</option>
+            <option>Online</option>
+            <option>Offline</option>
+            <option>Hybrid</option>
+        </select>
+
+        <div class="inline-group">
+            <div>
+                <label>Weekly Time Commitment</label>
+                <select name="weekly_time_commitment" required>
+                    <option value="" disabled selected>Select</option>
+                    <option>Less than 5 hours</option>
+                    <option>5-10 hours</option>
+                    <option>10-20 hours</option>
+                    <option>20+ hours</option>
+                </select>
+            </div>
+            <div>
+                <label>Preferred Study Time</label>
+                <select name="preferred_study_time" required>
+                    <option value="" disabled selected>Select</option>
+                    <option>Mornings</option>
+                    <option>Afternoons</option>
+                    <option>Evenings</option>
+                    <option>Weekends</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Career Goal</label>
+        <input type="text" name="career_goal" placeholder="What career goal does this course help you achieve?" required>
+
+        <div class="note">By submitting, we'll contact you via the email you provided.</div>
+
+        <button type="submit">Submit Registration</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('courseForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Show loading message
+    document.getElementById('message').innerHTML = '<div style="background: #e0f2fe; color: #01579b; padding: 15px; border-radius: 5px; margin-bottom: 20px;">Submitting registration...</div>';
+    
+    try {
+        console.log('Submitting to server:', data);
+        
+        const response = await fetch('http://localhost:5000/course-register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams(data)
+        });
+        
+        console.log('Response status:', response.status);
+        console.log('Response ok:', response.ok);
+        
+        const result = await response.text();
+        console.log('Response text:', result);
+        
+        if (response.ok) {
+            // Try to parse as JSON first
+            let responseData;
+            try {
+                responseData = JSON.parse(result);
+                if (responseData.message && responseData.message.includes('successful')) {
+                    showSuccessMessage(data.email);
+                    return;
+                }
+            } catch (e) {
+                // If not JSON, check if HTML contains success message
+                if (result.includes('Registration successful') || result.includes('successfully submitted')) {
+                    showSuccessMessage(data.email);
+                    return;
+                }
+            }
+            
+            // If we get here, success wasn't detected properly
+            document.getElementById('message').innerHTML = '<div class="error">Unexpected response format. Please try again.</div>';
+        } else {
+            // Handle error responses
+            try {
+                const errorData = JSON.parse(result);
+                document.getElementById('message').innerHTML = '<div class="error">' + (errorData.error || 'Registration failed. Please try again.') + '</div>';
+            } catch {
+                // If not JSON, check for HTML error messages
+                if (result.includes('already registered')) {
+                    document.getElementById('message').innerHTML = '<div class="error">You are already registered for this course</div>';
+                } else if (result.includes('required')) {
+                    document.getElementById('message').innerHTML = '<div class="error">Please fill in all required fields</div>';
+                } else {
+                    document.getElementById('message').innerHTML = '<div class="error">Registration failed (Status: ' + response.status + '). Please try again.</div>';
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Network error:', error);
+        document.getElementById('message').innerHTML = '<div class="error">Network error: Cannot connect to server. Please ensure the server is running on port 5000.</div>';
+    }
+});
+
+function showSuccessMessage(userEmail) {
+    document.querySelector('.box').innerHTML = `
+        <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+            <div style="font-size: 48px; margin-bottom: 20px;">🎉</div>
+            <h3 style="color: #155724; font-size: 28px; margin-bottom: 15px; font-weight: bold;">Congratulations!</h3>
+            <p style="color: #155724; font-size: 18px; margin-bottom: 20px; line-height: 1.6;">Your course registration has been successfully submitted!</p>
+            <div style="background: rgba(21, 87, 36, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <p style="color: #155724; font-size: 16px; margin-bottom: 10px;">📧 We'll reach out to you at:</p>
+                <p style="color: #0d4419; font-size: 20px; font-weight: bold; margin-bottom: 15px;">${userEmail}</p>
+                <p style="color: #155724; font-size: 16px;">Stay tuned for exciting updates about your learning journey!</p>
+            </div>
+            <div style="margin-top: 25px;">
+                <p style="color: #155724; font-size: 14px; font-style: italic;">🚀 Get ready to enhance your skills!</p>
+            </div>
+            <button onclick="window.close()" style="background: #16a34a; color: white; border: none; padding: 12px 24px; border-radius: 6px; margin-top: 20px; cursor: pointer; font-size: 16px;">Close</button>
+        </div>
+    `;
+}
+
+// Get course and category from URL parameters
+const urlParams = new URLSearchParams(window.location.search);
+const course = urlParams.get('course') || 'General Course';
+const category = urlParams.get('category') || 'Course';
+document.getElementById('course').value = course;
+document.getElementById('category').value = category;
+document.querySelector('h2').textContent = `Register for ${course}`;
+document.getElementById('courseDisplay').textContent = `${course} (${category})`;
+</script>
+
+</body>
+</html>

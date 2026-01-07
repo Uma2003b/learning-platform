@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sign In - Rural IT Hub</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; }
+        .box {
+            width: 520px;
+            margin: 40px auto;
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        label { display:block; margin-top:12px; font-weight:600; }
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 16px;
+        }
+        .success { background: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .error { background: #f8d7da; color: #721c24; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .note { font-size:13px; color:#666; margin-top:8px; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Sign In</h2>
+    
+    <div id="message"></div>
+
+    <form id="signInForm">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <label>Role</label>
+        <select name="role" required>
+            <option value="" disabled selected>Select your role</option>
+            <option>Student</option>
+            <option>Instructor</option>
+            <option>Admin</option>
+        </select>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+
+        <div class="note">Enter your registered credentials to access the platform.</div>
+
+        <button type="submit">Sign In</button>
+    </form>
+</div>
+
+<script>
+document.getElementById('signInForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Show loading message
+    document.getElementById('message').innerHTML = '<div style="background: #e0f2fe; color: #01579b; padding: 15px; border-radius: 5px; margin-bottom: 20px;">Signing in...</div>';
+    
+    try {
+        const response = await fetch('http://localhost:5000/sign-in', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: new URLSearchParams(data)
+        });
+        
+        const result = await response.text();
+        
+        if (response.ok) {
+            let responseData;
+            try {
+                responseData = JSON.parse(result);
+                if (responseData.message && responseData.message.includes('successful')) {
+                    // Store user session data
+                    localStorage.setItem('userEmail', responseData.email);
+                    localStorage.setItem('userRole', responseData.role);
+                    
+                    showSuccessMessage(responseData.email, responseData.role);
+                    return;
+                }
+            } catch (e) {
+                if (result.includes('Sign in successful') || result.includes('successfully signed in')) {
+                    showSuccessMessage(data.email, data.role);
+                    return;
+                }
+            }
+            
+            document.getElementById('message').innerHTML = '<div class="error">Unexpected response format. Please try again.</div>';
+        } else {
+            try {
+                const errorData = JSON.parse(result);
+                document.getElementById('message').innerHTML = '<div class="error">' + (errorData.error || 'Sign in failed. Please try again.') + '</div>';
+            } catch {
+                if (result.includes('Invalid credentials')) {
+                    document.getElementById('message').innerHTML = '<div class="error">Invalid email, password, or role</div>';
+                } else if (result.includes('pending approval')) {
+                    document.getElementById('message').innerHTML = '<div class="error">Your account is pending approval. Please wait for admin approval.</div>';
+                } else if (result.includes('required')) {
+                    document.getElementById('message').innerHTML = '<div class="error">Please fill in all required fields</div>';
+                } else {
+                    document.getElementById('message').innerHTML = '<div class="error">Sign in failed. Please check your credentials.</div>';
+                }
+            }
+        }
+    } catch (error) {
+        console.error('Network error:', error);
+        document.getElementById('message').innerHTML = '<div class="error">Network error: Cannot connect to server. Please ensure the server is running on port 5000.</div>';
+    }
+});
+
+function showSuccessMessage(userEmail, userRole) {
+    document.querySelector('.box').innerHTML = `
+        <div style="text-align: center; padding: 40px; background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%); border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.1);">
+            <div style="font-size: 48px; margin-bottom: 20px;">✅</div>
+            <h3 style="color: #155724; font-size: 28px; margin-bottom: 15px; font-weight: bold;">Welcome Back!</h3>
+            <p style="color: #155724; font-size: 18px; margin-bottom: 20px; line-height: 1.6;">You have successfully signed in!</p>
+            <div style="background: rgba(21, 87, 36, 0.1); padding: 20px; border-radius: 10px; margin: 20px 0;">
+                <p style="color: #155724; font-size: 16px; margin-bottom: 10px;">📧 Email: ${userEmail}</p>
+                <p style="color: #155724; font-size: 16px; margin-bottom: 15px;">👤 Role: ${userRole}</p>
+                <p style="color: #155724; font-size: 16px;">Redirecting to your dashboard...</p>
+            </div>
+            <div style="margin-top: 25px;">
+                <p style="color: #155724; font-size: 14px; font-style: italic;">🚀 Ready to learn and grow!</p>
+            </div>
+            <button onclick="redirectToPlatform('${userRole}')" style="background: #16a34a; color: white; border: none; padding: 12px 24px; border-radius: 6px; margin-top: 20px; cursor: pointer; font-size: 16px;">Go to Dashboard</button>
+        </div>
+    `;
+    
+    // Auto redirect after 3 seconds
+    setTimeout(() => {
+        redirectToPlatform(userRole);
+    }, 3000);
+}
+
+function redirectToPlatform(role) {
+    // Store role-based access info
+    if (role === 'Admin' || role === 'Instructor') {
+        localStorage.setItem('hasAdminAccess', 'true');
+    } else {
+        localStorage.setItem('hasAdminAccess', 'false');
+    }
+    
+    window.location.href = 'platform.html';
+}
+</script>
+
+</body>
+</html>
